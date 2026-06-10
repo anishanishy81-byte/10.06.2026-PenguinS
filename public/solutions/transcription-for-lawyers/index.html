@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/penguin-logo.png" />
+  <title>Transcription for Lawyers | Penguin Scribe</title>
+  <meta name="description" content="Penguin Scribe is AI transcription software built for the volume and precision demands of legal practice. Dictate client letters, case notes, hearing notes, and contract drafts — and receive accurate, structured text in minutes." />
+  <meta name="keywords" content="Transcription for Lawyers, legal transcription software, lawyer dictation software, AI transcription for law firms, legal document dictation, solicitor transcription tool, barrister dictation software, in-house legal counsel transcription, legal speech-to-text, voice-to-text for lawyers, law firm transcription platform" />
+  <link rel="canonical" href="https://penguinscribe.com/solutions/transcription-for-lawyers" />
+  <meta property="og:title" content="Transcription for Lawyers — Dictate More. Type Less. Bill More Hours That Matter." />
+  <meta property="og:description" content="AI transcription for litigation lawyers, solicitors, paralegals, and in-house counsel. Accurate legal language, secure client-confidential storage, hands-free capable — all in one governed workspace." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://penguinscribe.com/solutions/transcription-for-lawyers" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+    :root { --bg-primary:#fff; --bg-secondary:#f8f8f8; --bg-card:#fff; --border-subtle:#e8e8e8; --border-default:#ddd; --text-primary:#121212; --text-secondary:#3f3f3f; --text-tertiary:#696969; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg-primary); color:var(--text-primary); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; line-height:1.65; overflow-x:hidden; }
+
+    .navbar { position:fixed; top:12px; left:12px; right:12px; height:72px; z-index:1000; backdrop-filter:blur(26px) saturate(190%); -webkit-backdrop-filter:blur(26px) saturate(190%); background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.34)); border:1px solid rgba(255,255,255,.55); border-radius:999px; box-shadow:0 12px 34px rgba(18,18,18,.12), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.28); overflow:hidden; }
+    .nav-container { max-width:1240px; margin:0 auto; padding:0 26px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-logo { display:flex; align-items:flex-end; gap:10px; text-decoration:none; color:var(--text-primary); font-family:'Sora',sans-serif; font-weight:700; font-size:18px; white-space:nowrap; }
+    .nav-logo-icon { width:32px; height:32px; object-fit:contain; display:block; transform:translateY(2px); }
+    .nav-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center; }
+    .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:13px; font-weight:500; padding:8px 10px; border-radius:999px; transition:all .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text-primary); background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); }
+    .nav-cta { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+    .btn-nav-secondary { color:var(--text-secondary); border:1px solid var(--border-default); background:rgba(255,255,255,.45); padding:8px 14px; font-size:14px; border-radius:999px; text-decoration:none; }
+    .btn-nav-primary { background:linear-gradient(180deg,#222,#111); color:#fff; padding:9px 16px; font-size:14px; font-weight:600; border-radius:999px; text-decoration:none; }
+
+    .container { max-width:1180px; margin:0 auto; padding:0 24px; }
+    main { padding-top:100px; }
+    section { padding:72px 0; }
+    .hero { background:linear-gradient(135deg,#fff 0%,#f8f8f8 55%,#f3f3f3 100%); border-bottom:1px solid var(--border-subtle); padding:56px 0 44px; }
+    .section-label { display:inline-flex; align-items:center; gap:8px; background:#f2f2f2; border:1px solid #e5e5e5; border-radius:100px; font-size:12px; font-weight:600; padding:6px 12px; margin-bottom:18px; font-family:'JetBrains Mono',monospace; }
+    h1,h2,h3,h4 { font-family:'Sora',sans-serif; color:var(--text-primary); letter-spacing:-.02em; }
+    h1 { font-size:clamp(34px,4.6vw,56px); line-height:1.08; margin-bottom:14px; }
+    h2 { font-size:clamp(27px,3.3vw,40px); line-height:1.14; margin-bottom:12px; }
+    h3 { font-size:22px; margin-bottom:10px; }
+    p { font-size:17px; color:var(--text-secondary); }
+    .hero-copy p + p { margin-top:10px; }
+    .hero-actions { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { border:1px solid var(--border-default); border-radius:10px; background:#fff; color:var(--text-primary); padding:11px 15px; font-size:14px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn.primary { background:#121212; color:#fff; border-color:#121212; }
+    .trust-line { margin-top:12px; font-size:14px; color:var(--text-tertiary); border-left:3px solid var(--border-default); padding-left:12px; }
+
+    .content-wrap { display:grid; grid-template-columns:290px minmax(0,1fr); gap:18px; align-items:start; }
+    .toc { position:sticky; top:96px; border:1px solid var(--border-subtle); border-radius:14px; background:#fff; padding:14px; max-height:calc(100vh - 120px); overflow:auto; }
+    .toc h3 { font-size:15px; margin-bottom:8px; }
+    .toc a { display:block; color:var(--text-secondary); text-decoration:none; border-radius:8px; padding:6px 8px; font-size:13px; line-height:1.35; }
+    .toc a:hover { background:#f6f6f6; color:var(--text-primary); }
+
+    .card { border:1px solid var(--border-subtle); border-radius:16px; background:#fff; padding:18px; }
+    .card + .card { margin-top:12px; }
+    .anchor-title { scroll-margin-top:108px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px; margin-bottom:10px; }
+    .anchor-title a { color:inherit; text-decoration:none; }
+    .anchor-title a:hover { text-decoration:underline; text-underline-offset:4px; }
+    .card ul,.card ol { margin:10px 0 10px 20px; display:grid; gap:7px; color:var(--text-secondary); font-size:16px; }
+    .card p + p { margin-top:10px; }
+    .split-title { margin-top:12px; }
+
+    .table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+    table { width:100%; min-width:760px; border-collapse:collapse; border:1px solid var(--border-subtle); border-radius:12px; overflow:hidden; background:#fff; }
+    th,td { text-align:left; border-bottom:1px solid var(--border-subtle); padding:10px 12px; font-size:14px; color:var(--text-secondary); vertical-align:top; word-break:break-word; }
+    th { background:#f8f8f8; color:var(--text-primary); font-family:'Sora',sans-serif; font-size:13px; }
+
+    .faq-item + .faq-item { margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-default); }
+    .kicker { margin-top:10px; font-size:14px; color:var(--text-tertiary); }
+    .footer { border-top:1px solid var(--border-subtle); padding:24px 0 36px; color:var(--text-tertiary); font-size:14px; margin-top:12px; }
+
+    @media (max-width:1080px){ .content-wrap{grid-template-columns:1fr;} .toc{position:static; max-height:none;} }
+    @media (max-width:920px){ .navbar{top:8px;left:8px;right:8px;height:64px;} .nav-container{padding:0 16px;} .nav-logo{font-size:16px;} .nav-logo-icon{width:28px;height:28px;} .nav-links,.nav-cta{display:none;} main{padding-top:86px;} section{padding:58px 0;} .hero{padding:42px 0 26px;} table{min-width:640px;} }
+    @media (max-width:760px){ .container{padding:0 16px;} .navbar{top:6px;left:6px;right:6px;height:60px;} .nav-container{padding:0 14px;} .nav-logo{font-size:15px;gap:8px;} .nav-logo-icon{width:24px;height:24px;} main{padding-top:78px;} .hero{padding:34px 0 22px;} .section-label{margin-bottom:12px;font-size:11px;} h1{font-size:clamp(30px,9.4vw,38px);} h2{font-size:24px;} h3{font-size:19px;} p{font-size:15px;} .toc{display:none;} .card{padding:12px;border-radius:14px;} .card ul,.card ol{margin-left:18px;font-size:14px;} .hero-actions{flex-direction:column;align-items:stretch;} .hero-actions .btn{width:100%;} table{min-width:0;width:100%;table-layout:fixed;} th,td{font-size:12px;padding:8px;} }
+    .nav-toggle { display:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--border-default); background:rgba(255,255,255,0.78); color:var(--text-primary); font-size:20px; line-height:1; align-items:center; justify-content:center; cursor:pointer; }
+    .mobile-nav { display:none; }
+    @media (max-width:920px){ .nav-toggle{display:inline-flex;} .mobile-nav{position:fixed;top:78px;left:8px;right:8px;z-index:999;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;box-shadow:0 16px 38px rgba(18,18,18,.14);padding:12px;} .mobile-nav.open{display:block;} .mobile-nav-links{display:grid;gap:6px;} .mobile-nav-links a{text-decoration:none;color:var(--text-secondary);font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;} .mobile-nav-links a:hover{background:var(--bg-secondary);color:var(--text-primary);} .mobile-nav-cta{display:grid;gap:8px;margin-top:10px;} .mobile-nav-cta a{text-decoration:none;text-align:center;font-size:14px;font-weight:700;padding:10px 12px;border-radius:10px;} .mobile-nav-cta .btn-mobile-secondary{border:1px solid var(--border-default);background:#fff;color:var(--text-secondary);} .mobile-nav-cta .btn-mobile-primary{border:1px solid #121212;background:#121212;color:#fff;} body.menu-open{overflow:hidden;} }
+    @media (max-width:760px){ .mobile-nav{top:70px;left:6px;right:6px;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/marketing/index.html" class="nav-logo">
+        <img class="nav-logo-icon" src="/penguin-logo.png" alt="" aria-hidden="true" loading="lazy" width="32" height="32" />
+        <span>PenguinScribe</span>
+      </a>
+      <div class="nav-links" aria-label="Core pages">
+        <a href="/marketing/index.html">Home</a>
+        <a href="/marketing/features.html" class="active">Features</a>
+        <a href="/marketing/pricing.html">Pricing</a>
+        <a href="/marketing/about.html">About</a>
+        <a href="/marketing/contact.html">Contact</a>
+        <a href="/marketing/blog.html">Blog</a>
+        <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+        <a href="/marketing/terms-of-service.html">Terms of Service</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn-nav-secondary" href="/login">Sign In</a>
+        <a class="btn-nav-primary" href="/marketing/contact.html">Start Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Open navigation menu">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobile-nav-menu" class="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="/marketing/index.html">Home</a>
+      <a href="/marketing/features.html">Features</a>
+      <a href="/marketing/pricing.html">Pricing</a>
+      <a href="/marketing/about.html">About</a>
+      <a href="/marketing/contact.html">Contact</a>
+      <a href="/marketing/blog.html">Blog</a>
+      <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+      <a href="/marketing/terms-of-service.html">Terms of Service</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a class="btn-mobile-secondary" href="/login">Sign In</a>
+      <a class="btn-mobile-primary" href="/marketing/contact.html">Start Free</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-copy">
+        <span class="section-label">Transcription for Lawyers</span>
+        <h1>Transcription for Lawyers — Because the Volume of Legal Documentation Should Not Be Your Bottleneck</h1>
+        <p>Dictate your case notes, client letters, hearing summaries, and contract drafts. Penguin Scribe converts them to accurate, structured text — in the time it takes to move to your next task.</p>
+        <p>Legal practice generates an extraordinary volume of documentation. Client correspondence, file notes, deposition summaries, pleadings, matter updates, and internal briefings — each drafted, reviewed, and filed. For every hour a lawyer spends typing, there is an hour of billable work that did not happen, or a workday that did not end at a reasonable hour.</p>
+        <p>Penguin Scribe is AI transcription built for legal professionals who need fast, accurate, secure documentation — without the cost of dedicated dictation hardware, the delay of transcription services, or the error rate of general-purpose AI.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+          <a class="btn" href="/marketing/features.html">See How It Works</a>
+        </div>
+        <p class="trust-line">Used by professional teams across healthcare, legal, and research. Secure, governed, and built for specialist language from day one.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container content-wrap">
+        <aside class="toc" aria-label="Page sections">
+          <h3>On this page</h3>
+          <a href="#documentation">Documentation Problem</a>
+          <a href="#time-traps">Three Time Traps</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#security">Confidentiality & Security</a>
+          <a href="#why">Why Penguin Scribe</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing Summary</a>
+          <a href="#faq">FAQ</a>
+          <a href="#closing">Closing CTA</a>
+        </aside>
+
+        <div>
+          <article class="card" id="documentation">
+            <h2 class="anchor-title"><a href="#documentation">Legal Practice Generates More Documentation Than Any Other Profession — and Most of It Is Typed by the Lawyer</a></h2>
+            <p>The legal profession is, at its core, a documentation profession. Every client interaction produces a file note. Every piece of advice generates a letter. Every matter opens a chain of correspondence, internal memos, court documents, and research summaries that must be accurately produced, reviewed, and stored.</p>
+            <p>In many firms and legal departments, most of that documentation is typed directly by the lawyer — or dictated into a dedicated handheld device and sent to a secretarial pool or transcription service, with turnaround measured in hours or days.</p>
+            <p>Neither approach scales. Typing takes the lawyer's time directly. Outsourced transcription introduces delay, cost, and dependency — and in an age of increasing SRA and data protection scrutiny, raises questions about who has access to client-confidential audio.</p>
+            <p>The result: legal professionals routinely work late to clear documentation that should have been handled during the day. Paralegals spend hours transcribing partner dictations. In-house legal teams fall behind on correspondence volumes that IT-enabled peers handle faster.</p>
+            <p>Penguin Scribe reduces all of this to a single workflow: dictate → transcribe → review → format → done.</p>
+          </article>
+
+          <article class="card" id="time-traps">
+            <h2 class="anchor-title"><a href="#time-traps">The Three Legal Documentation Time Traps</a></h2>
+            <h3>Typing the first draft yourself</h3>
+            <p>For many lawyers, typing a client letter, file note, or case summary from scratch is a reflex — even when dictation would produce the same output in a third of the time. The instinct to type is often faster than the process of finding a dictation device, recording, waiting, and correcting.</p>
+            <p>Penguin Scribe removes the friction from the dictation side of that equation. Dictation is available in any browser, on any device, with zero setup. Record, submit, and receive a transcript in minutes — faster than typing at any speed.</p>
+            <h3 class="split-title">Waiting for transcription turnaround</h3>
+            <p>Traditional legal dictation workflows — handheld recorder to secretary or transcription service — are subject to queue time, availability, and turnaround delays. In a time-sensitive matter, a document needed in two hours cannot wait for a next-day transcription return.</p>
+            <p>Penguin Scribe transcription is available immediately after recording. There is no queue, no external service, and no delay dependent on someone else's availability.</p>
+            <h3 class="split-title">Correcting transcripts full of legal errors</h3>
+            <p>General-purpose AI transcription tools handle everyday English well. They handle legal language poorly. Statute references, case citations, party names, legal terminology, and the structured phrasing of legal drafting regularly produce phonetic approximations in generic models — approximations that are not just wrong but potentially misleading.</p>
+            <p>Correcting a transcript full of legal errors takes longer than typing the document in the first place. Penguin Scribe is calibrated for the vocabulary and structure of legal speech — so the review pass takes minutes, not hours.</p>
+          </article>
+
+          <article class="card" id="workflow">
+            <h2 class="anchor-title"><a href="#workflow">How Penguin Scribe Fits Into a Legal Documentation Workflow</a></h2>
+            <h3>Step 1 — Dictate</h3>
+            <p>Record using whichever mode fits your context:</p>
+            <ul>
+              <li><strong>Standard recording</strong> — tap to start and stop in any browser, on any device. Ideal for office dictation between client calls, at the desk between hearings, or anywhere device interaction is practical.</li>
+              <li><strong>Hands-free recording</strong> — speak "Start", "Stop", "Finish" to control the session without touching a device. Ideal for dictating while reviewing documents, moving between meetings, or in any setting where hands-free operation is more convenient.</li>
+            </ul>
+            <p>No app to install. No hardware to carry. Works in any browser on laptop, tablet, or mobile.</p>
+            <h3 class="split-title">Step 2 — AI Transcription</h3>
+            <p>Submit the recording for AI transcription directly from your workspace. The AI engine processes the audio and returns a clean transcript, handling legal terminology and formal legal phrasing, statute and regulation references, case citations and party names (when clearly enunciated), structured dictation patterns, contract and clause language, and internal matter references.</p>
+            <h3 class="split-title">Step 3 — Review and Edit</h3>
+            <p>The transcript is delivered directly in the Penguin Scribe editor. Review, correct, and finalize the text inline — no downloading, no switching tools. All edits are tracked in the platform's audit trail.</p>
+            <p>For a clearly recorded dictation, review of a standard client letter or file note typically takes two to three minutes.</p>
+            <h3 class="split-title">Step 4 — Format (Optional)</h3>
+            <p>Pass the reviewed transcript to the AI formatting module. The formatting engine applies professional document structure to the raw transcript — producing a formatted letter, memo, or report with appropriate headers, sections, and layout.</p>
+            <h3 class="split-title">Step 5 — Stored and Accessible</h3>
+            <p>Every recording and transcript is stored within your organization's tenant workspace. Authorised team members — partners, associates, paralegals, legal secretaries — can access recordings and transcripts according to the permissions your administrator has configured.</p>
+            <p>No file transfers. No emailing audio files. No waiting for a secretary's return from leave.</p>
+          </article>
+
+          <article class="card" id="use-cases">
+            <h2 class="anchor-title"><a href="#use-cases">Transcription for Every Legal Role and Work Type</a></h2>
+            <h3>Litigation Lawyers and Barristers</h3>
+            <p><strong>The Challenge:</strong> Litigation generates intense documentation cycles — pleadings, skeleton arguments, witness summaries, attendance notes, hearing notes, and post-hearing correspondence.</p>
+            <p><strong>The Work Types:</strong></p>
+            <ul>
+              <li>Attendance notes from client conferences and counsel conferences</li>
+              <li>Hearing and deposition notes</li>
+              <li>Post-hearing letters and case update correspondence</li>
+              <li>Internal briefing notes and file summaries</li>
+              <li>Instructions to counsel</li>
+            </ul>
+            <p><strong>With Penguin Scribe:</strong> Dictate attendance notes immediately after client conferences and hearing notes post-hearing. AI transcription processes each recording, and transcripts are available in the workspace by the time you are at your next task.</p>
+            <p><strong>The Outcome:</strong> Attendance notes produced within an hour of the conference, not the following morning.</p>
+
+            <h3 class="split-title">Solicitors and General Practice Lawyers</h3>
+            <p><strong>The Challenge:</strong> A general practice solicitor's day spans multiple matters, each generating high-volume documentation that must be accurate and prompt.</p>
+            <p><strong>The Work Types:</strong></p>
+            <ul>
+              <li>Client correspondence and advice letters</li>
+              <li>File notes and matter summaries</li>
+              <li>Completion and exchange correspondence</li>
+              <li>Will drafting dictation and instruction notes</li>
+              <li>Referral and third-party correspondence</li>
+            </ul>
+            <p><strong>With Penguin Scribe:</strong> Dictate letters between appointments, submit, and receive transcripts in minutes.</p>
+            <p><strong>The Outcome:</strong> Same-day correspondence across every matter with reduced backlog.</p>
+
+            <h3 class="split-title">Paralegals and Legal Assistants</h3>
+            <p><strong>The Challenge:</strong> Paralegals carry a dual burden — their own documentation and transcribing fee earner dictations.</p>
+            <p><strong>With Penguin Scribe:</strong> Fee earners dictate directly; transcription is automated. Paralegals review/finalise instead of producing from scratch.</p>
+            <p><strong>The Outcome:</strong> Time redirected from transcription to substantive legal work.</p>
+
+            <h3 class="split-title">In-House Legal Counsel</h3>
+            <p><strong>The Challenge:</strong> Lean teams with high documentation volume and no dedicated secretarial support.</p>
+            <p><strong>With Penguin Scribe:</strong> Dictate from desk or mobile and receive transcribed text within minutes; use formatting for memo/advice output.</p>
+            <p><strong>The Outcome:</strong> In-house output produced without secretarial dependency, with governed and auditable storage.</p>
+          </article>
+
+          <article class="card" id="security">
+            <h2 class="anchor-title"><a href="#security">Client Confidentiality Starts With Where Your Audio Goes</a></h2>
+            <p>Legal professionals operate under strict duties of confidentiality. Every recording of a client conference, every dictation of legal advice, every file note contains material that is privileged or confidential.</p>
+            <p>When that audio is processed by a general-purpose transcription tool with unclear retention and training policies, the confidentiality chain is weakened.</p>
+            <p>Penguin Scribe is built with an architecture that keeps your content where it belongs.</p>
+            <h3 class="split-title">Tenant-Isolated Storage</h3>
+            <p>Every organization operates within its own isolated tenant workspace. Data boundaries are enforced at data and API level.</p>
+            <h3 class="split-title">No Third-Party Access to Your Audio</h3>
+            <p>Recordings are processed through the AI pipeline and stored within your workspace, not shared externally.</p>
+            <h3 class="split-title">Your Content Is Never Used to Train AI</h3>
+            <p>Terms explicitly prohibit use of user-generated content for AI training purposes.</p>
+            <h3 class="split-title">Complete Audit Trail</h3>
+            <p>Every action is logged: creation, submission, viewing, editing.</p>
+            <h3 class="split-title">Role-Based Access Control</h3>
+            <p>Access is governed by administrator-configured permissions for partners, associates, paralegals, and legal secretaries.</p>
+          </article>
+
+          <article class="card" id="why">
+            <h2 class="anchor-title"><a href="#why">What Makes Penguin Scribe Different From Generic Transcription Tools</a></h2>
+            <ul>
+              <li><strong>Legal Language Accuracy:</strong> Calibrated for legal vocabulary, dictation patterns, and formal correspondence register.</li>
+              <li><strong>No Hardware Required:</strong> Browser-based dictation and transcription, no dedicated dictation device rollout.</li>
+              <li><strong>Immediate Turnaround, No Queue:</strong> Transcription available immediately after recording.</li>
+              <li><strong>Hands-Free When You Need It:</strong> Use voice commands Start, Stop, Finish.</li>
+              <li><strong>One Workflow, Every Document Type:</strong> Letters, file notes, deposition summaries, contract notes, and compliance memos in one governed workspace.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="comparison">
+            <h2 class="anchor-title"><a href="#comparison">Transcription for Lawyers — How Penguin Scribe Compares</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th></th><th>Manual Typing</th><th>Dedicated Dictation System</th><th>External Transcription Service</th><th>Generic AI App</th><th>Penguin Scribe</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Immediate transcription</strong></td><td>✅ (slow)</td><td>❌</td><td>❌ Hours/days</td><td>✅</td><td>✅</td></tr>
+                  <tr><td><strong>Accurate legal terminology</strong></td><td>✅</td><td>⚠️ Depends</td><td>⚠️ Typist-dependent</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>No hardware required</strong></td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td></tr>
+                  <tr><td><strong>Hands-free recording</strong></td><td>❌</td><td>⚠️ Foot pedal only</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Client audio stays in your workspace</strong></td><td>✅</td><td>⚠️ Local only</td><td>❌ External</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>No third-party access to audio</strong></td><td>✅</td><td>⚠️ Varies</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Content not used for AI training</strong></td><td>N/A</td><td>N/A</td><td>⚠️ Unclear</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>AI formatting post-transcription</strong></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Role-based access for legal teams</strong></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Full audit trail</strong></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>No per-minute outsourcing cost</strong></td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card" id="features">
+            <h2 class="anchor-title"><a href="#features">What Penguin Scribe Gives Legal Professionals</a></h2>
+            <ul>
+              <li><strong>AI Transcription Calibrated for Legal Language:</strong> Tuned for legal dictation vocabulary and structure.</li>
+              <li><strong>Hands-Free Recording:</strong> Start, Stop, Finish voice commands.</li>
+              <li><strong>Standard Browser-Based Recording:</strong> No app, hardware, or IT deployment required.</li>
+              <li><strong>Immediate AI Transcription:</strong> No queue, transcript output within minutes.</li>
+              <li><strong>Inline Review and Editing:</strong> Review and finalize in one editor with tracked edits.</li>
+              <li><strong>AI Document Formatting:</strong> Convert reviewed transcript into structured legal document format.</li>
+              <li><strong>Secure Tenant-Isolated Workspace:</strong> Data remains within your organization workspace and is not used for AI training.</li>
+              <li><strong>Role-Based Access for Legal Teams:</strong> Administrator-configurable permissions by role.</li>
+              <li><strong>Full Audit Trail:</strong> End-to-end document activity traceability.</li>
+              <li><strong>Available on Any Device:</strong> Works in modern desktop and mobile browsers.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="pricing">
+            <h2 class="anchor-title"><a href="#pricing">Plans for Solo Practitioners to Full Legal Teams</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Plan</th><th>Best For</th><th>Monthly Transcription</th><th>Team Size</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Starter</strong></td><td>Solo solicitors / individual barristers / freelance legal</td><td>1.5 hours</td><td>1 Admin + 1 User</td></tr>
+                  <tr><td><strong>Pro</strong></td><td>Small firms / chambers / in-house legal teams</td><td>5 hours</td><td>2 Admins + 2 Users</td></tr>
+                  <tr><td><strong>Enterprise</strong></td><td>Large firms / multi-department / high-volume legal operations</td><td>Custom</td><td>Custom</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>All plans include hands-free recording, AI transcription, AI formatting, and the complete platform feature set.</p>
+            <p><a href="/marketing/pricing.html">View full pricing and plan comparison →</a></p>
+          </article>
+
+          <article class="card" id="faq">
+            <h2 class="anchor-title"><a href="#faq">Frequently Asked Questions — Transcription for Lawyers</a></h2>
+            <div class="faq-item"><h3>Will Penguin Scribe accurately transcribe legal terminology, statute references, and case citations?</h3><p>Penguin Scribe's engine is calibrated for legal vocabulary and formal legal language. Accuracy still depends on clear recording quality and pace.</p></div>
+            <div class="faq-item"><h3>Is my client audio confidential within Penguin Scribe?</h3><p>Recordings and transcripts are stored in your organization's isolated workspace and are not used for AI training. See <a href="/marketing/privacy-policy.html">Privacy Policy</a> for full details.</p></div>
+            <div class="faq-item"><h3>Can I use Penguin Scribe for deposition or hearing notes?</h3><p>Yes, for dictated notes during or after hearings. It is not a verbatim court recording system.</p></div>
+            <div class="faq-item"><h3>Can multiple fee earners and support staff share a workspace?</h3><p>Yes. Pro and Enterprise support multiple seats with role-based permissions configured by your admin.</p></div>
+            <div class="faq-item"><h3>Does Penguin Scribe replace my practice management system?</h3><p>No. It is a dictation, transcription, and documentation platform that outputs documents for your existing systems.</p></div>
+            <div class="faq-item"><h3>Is there a hands-free recording option for dictating during document review?</h3><p>Yes. Use voice commands Start, Stop, and Finish without touching your device.</p></div>
+            <div class="faq-item"><h3>How quickly are transcripts returned?</h3><p>Transcripts are returned shortly after submission, typically within minutes for standard sessions.</p></div>
+            <div class="faq-item"><h3>Can the AI formatting module produce legal document formats?</h3><p>Yes. It applies headers, sections, and layout so you can paste into your final system and apply firm-specific conventions during review.</p></div>
+            <div class="faq-item"><h3>Is Penguin Scribe compatible with SRA data protection requirements?</h3><p>Platform provides governance and security controls; your organization remains responsible for jurisdiction-specific compliance obligations.</p></div>
+            <div class="faq-item"><h3>Is there a cost per audio minute for transcription?</h3><p>No. Plans include monthly transcription allowance with no extra per-minute fee inside included limits.</p></div>
+            <div class="faq-item"><h3>Is client audio ever used to train AI models?</h3><p>No. Terms prohibit using user-generated content for AI training.</p></div>
+            <div class="faq-item"><h3>Can I try Penguin Scribe before committing?</h3><p>Yes. Request a live demo tailored to your practice type and workflow.</p></div>
+          </article>
+
+          <article class="card" id="closing">
+            <h2 class="anchor-title"><a href="#closing">Less Time Typing. More Time Practising.</a></h2>
+            <p>Legal practice demands precision, volume, and speed — and most of that burden falls on documentation. Penguin Scribe is built to take that burden off the lawyer's plate: accurate transcription, immediate turnaround, secure storage, and a formatting workflow that produces finished documents rather than raw text.</p>
+            <p>See it working with a live demo built around your practice type.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+              <a class="btn" href="/marketing/features.html">View All Features</a>
+              <a class="btn" href="/marketing/pricing.html">See Pricing</a>
+            </div>
+            <p class="kicker">No commitment required. We will respond within one business day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> PenguinScribe. All rights reserved.</div>
+  </footer>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Penguin Scribe — Transcription for Lawyers",
+      "applicationCategory": "BusinessApplication",
+      "description": "AI transcription software for legal professionals. Accurate legal terminology, hands-free recording, secure client-confidential storage, and AI document formatting — for litigation lawyers, solicitors, paralegals, and in-house legal counsel.",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://penguinscribe.com/pricing"
+      },
+      "featureList": [
+        "AI transcription calibrated for legal language",
+        "Hands-free voice recording",
+        "Immediate transcription turnaround",
+        "AI document formatting",
+        "Role-based team access",
+        "Full audit trail",
+        "Tenant-isolated secure storage",
+        "No content used for AI training"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Litigation Lawyers, Barristers, Solicitors, Paralegals, In-House Legal Counsel, Legal Assistants"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Penguin Biotechnologies PVT LTD",
+        "url": "https://penguinscribe.com"
+      }
+    }
+  </script>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (!toggle || !menu) return;
+      const closeMenu = () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('menu-open', isOpen);
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 920) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>

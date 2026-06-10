@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <link rel="icon" type="image/png" href="/penguin-logo.png" />
+  <link rel="apple-touch-icon" href="/penguin-logo.png" />
+  <link rel="canonical" href="https://penguinscribe.com/marketing/features.html" />
+  <link rel="alternate" hreflang="en" href="https://penguinscribe.com/marketing/features.html" />
+  <link rel="alternate" hreflang="x-default" href="https://penguinscribe.com/marketing/features.html" />
+  <title>PenguinScribe Features — Audio to Action</title>
+  <meta name="description" content="Explore every Penguin Scribe feature: recording, transcription, formatting, governance, security, admin controls, and multi-tenant architecture." />
+  <meta name="keywords" content="PenguinScribe features, AI transcription features, enterprise transcription tools, recording workflow, audit logs, role based access control" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta property="og:title" content="PenguinScribe Features" />
+  <meta property="og:description" content="Every feature your organization needs to go from audio to action." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://penguinscribe.com/marketing/features.html" />
+  <meta property="og:site_name" content="PenguinScribe" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://penguinscribe.com/penguin-logo.png" />
+  <meta property="og:image:alt" content="PenguinScribe logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PenguinScribe Features" />
+  <meta name="twitter:description" content="Every feature your organization needs to go from audio to action." />
+  <meta name="twitter:image" content="https://penguinscribe.com/penguin-logo.png" />
+  <meta name="twitter:image:alt" content="PenguinScribe logo" />
+  <meta name="twitter:site" content="@PenguinBiotech" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://penguinscribe.com/#organization",
+          "name": "PenguinScribe",
+          "legalName": "Penguin Biotechnologies PVT LTD",
+          "url": "https://penguinscribe.com",
+          "logo": "https://penguinscribe.com/penguin-logo.png"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://penguinscribe.com/marketing/features.html#webpage",
+          "url": "https://penguinscribe.com/marketing/features.html",
+          "name": "PenguinScribe Features",
+          "description": "Feature overview of PenguinScribe covering recording, transcription, formatting, governance, and security.",
+          "isPartOf": {
+            "@id": "https://penguinscribe.com/#website"
+          },
+          "about": {
+            "@id": "https://penguinscribe.com/#organization"
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://penguinscribe.com/#website",
+          "url": "https://penguinscribe.com",
+          "name": "PenguinScribe",
+          "publisher": {
+            "@id": "https://penguinscribe.com/#organization"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://penguinscribe.com/marketing/features.html#collection",
+          "name": "PenguinScribe Feature Collection",
+          "url": "https://penguinscribe.com/marketing/features.html",
+          "hasPart": [
+            { "@type": "Thing", "name": "In-Browser Recording" },
+            { "@type": "Thing", "name": "AI-Powered Transcription" },
+            { "@type": "Thing", "name": "Post-Transcription Formatting" },
+            { "@type": "Thing", "name": "Role-Based Access Control" },
+            { "@type": "Thing", "name": "Audit Logs and Governance" },
+            { "@type": "Thing", "name": "Multi-Tenant Administration" }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f8f8;
+      --bg-card: #ffffff;
+      --border-subtle: #e8e8e8;
+      --border-default: #dddddd;
+      --border-hover: #cfcfcf;
+      --text-primary: #121212;
+      --text-secondary: #3f3f3f;
+      --text-tertiary: #696969;
+      --gradient-accent: linear-gradient(135deg, #121212 0%, #343434 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #b8c2d2 #eef1f6;
+    }
+
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: #eef1f6;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ced6e4 0%, #aeb9cb 100%);
+      border-radius: 999px;
+      border: 2px solid #eef1f6;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #bec8d9 0%, #9facc2 100%);
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      height: 72px;
+      z-index: 1000;
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.34) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      box-shadow: 0 12px 34px rgba(18, 18, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 26px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+      align-self: flex-end;
+      transform: translateY(2px);
+      animation: penguinWalk 1.4s ease-in-out infinite;
+    }
+
+    @keyframes penguinWalk {
+      0%, 100% { transform: translateY(2px) rotate(0deg); }
+      25% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(2px) rotate(0deg); }
+      75% { transform: translateY(0px) rotate(2deg); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.62);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .btn-nav-secondary {
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+      background: rgba(255, 255, 255, 0.45);
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav-secondary:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: var(--bg-secondary);
+    }
+
+    .btn-nav-primary {
+      background: linear-gradient(180deg, #222 0%, #111 100%);
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    main { padding-top: 96px; }
+    section { padding: 84px 0; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f2f2f2;
+      border: 1px solid #e5e5e5;
+      color: var(--text-primary);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      margin-bottom: 18px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Sora', sans-serif;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(42px, 5.5vw, 72px); line-height: 1.04; margin-bottom: 16px; }
+    h2 { font-size: clamp(30px, 3.8vw, 48px); line-height: 1.1; margin-bottom: 14px; }
+    h3 { font-size: clamp(22px, 2.3vw, 30px); margin-bottom: 10px; }
+    h4 { font-size: 18px; margin-bottom: 10px; }
+
+    p { font-size: 17px; color: var(--text-secondary); }
+
+    .gradient-text {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero {
+      min-height: 64vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 55%, #f3f3f3 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #121212;
+      color: #fff;
+      border: 1px solid #121212;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #121212;
+      border: 1px solid var(--border-default);
+    }
+
+    .btn-secondary:hover { border-color: var(--border-hover); background: #f6f6f6; }
+
+    .sticky-tabs-wrap {
+      position: sticky;
+      top: 90px;
+      z-index: 900;
+      background: rgba(255,255,255,0.84);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sticky-tabs-wrap::before,
+    .sticky-tabs-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 26px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sticky-tabs-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0) 100%);
+    }
+
+    .sticky-tabs-wrap::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0) 100%);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 16px 6px 14px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      will-change: scroll-position;
+    }
+
+    .tabs-shell {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px;
+      gap: 8px;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .tabs-scroll-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tabs-scroll-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: #fff;
+      scroll-snap-align: start;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tabs a:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .feature-section {
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 170px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .feature-main, .feature-side {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .feature-image-placeholder {
+      width: 100%;
+      min-height: 210px;
+      border-radius: 14px;
+      border: 1px dashed var(--border-default);
+      background: repeating-linear-gradient(
+        -45deg,
+        #f7f7f7,
+        #f7f7f7 14px,
+        #f0f0f0 14px,
+        #f0f0f0 28px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature-image {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      display: block;
+      margin-bottom: 16px;
+      object-fit: cover;
+      cursor: default;
+    }
+
+    .feature-magnifier {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 176px;
+      height: 176px;
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2500;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.84);
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background:
+        radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.1) 42%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.18) 100%);
+      backdrop-filter: blur(19px) saturate(190%);
+      -webkit-backdrop-filter: blur(19px) saturate(190%);
+      box-shadow:
+        0 16px 42px rgba(5, 13, 30, 0.33),
+        0 0 0 1px rgba(255, 255, 255, 0.18),
+        0 0 24px rgba(139, 187, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -12px 28px rgba(255, 255, 255, 0.09);
+    }
+
+    .feature-magnifier.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .feature-magnifier::before {
+      content: "";
+      position: absolute;
+      inset: -18%;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        conic-gradient(
+          from 210deg at 50% 50%,
+          rgba(255, 255, 255, 0.03) 0deg,
+          rgba(255, 255, 255, 0.28) 62deg,
+          rgba(255, 255, 255, 0.02) 150deg,
+          rgba(160, 217, 255, 0.18) 210deg,
+          rgba(255, 255, 255, 0.04) 300deg,
+          rgba(255, 255, 255, 0.03) 360deg
+        );
+      filter: blur(8px);
+      mix-blend-mode: screen;
+      animation: magnifierLiquidDrift 5.2s linear infinite;
+    }
+
+    .feature-magnifier::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(154deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(circle at 78% 75%, rgba(120, 205, 255, 0.24) 0%, rgba(120, 205, 255, 0) 56%);
+      mix-blend-mode: screen;
+    }
+
+    @keyframes magnifierLiquidDrift {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.03);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    .feature-magnifier-media,
+    .feature-magnifier-video {
+      position: absolute;
+      inset: 0;
+    }
+
+    .feature-magnifier-media {
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .feature-magnifier-video {
+      display: none;
+      object-fit: cover;
+      transform-origin: top left;
+      width: 100%;
+      height: 100%;
+    }
+
+    .feature-magnifier[data-mode="video"] .feature-magnifier-video {
+      display: block;
+    }
+
+    .feature-magnifier[data-mode="video"] .feature-magnifier-media {
+      display: none;
+    }
+
+    .feature-main p + p { margin-top: 14px; }
+
+    .advanced-cards {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .advanced-card {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .advanced-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .advanced-card p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .plan-lock {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid #3f3f3f;
+      background: #121212;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .list {
+      margin-top: 8px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    .list li { margin-bottom: 8px; }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      margin-top: 18px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 15px;
+      vertical-align: top;
+    }
+
+    .summary-table th { background: #f8f8f8; font-family: 'Sora', sans-serif; }
+
+    .final-cta {
+      background: linear-gradient(135deg, #fafafa 0%, #f2f2f2 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--text-tertiary);
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .navbar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        height: 64px;
+      }
+
+      .nav-container { padding: 0 18px; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+
+      main { padding-top: 84px; }
+      .container { padding: 0 18px; }
+
+      section { padding: 68px 0; }
+      .hero { min-height: auto; }
+      p { font-size: 16px; }
+
+      .sticky-tabs-wrap { top: 78px; }
+      .sticky-tabs-wrap::before,
+      .sticky-tabs-wrap::after { width: 14px; }
+      .tabs-shell { grid-template-columns: 32px 1fr 32px; gap: 6px; }
+      .tabs-scroll-btn { width: 32px; height: 32px; font-size: 15px; }
+      .tabs a { padding: 10px 14px; font-size: 14px; }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .advanced-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-main,
+      .feature-side {
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .feature-image,
+      .feature-image-placeholder {
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+
+      .summary-table th,
+      .summary-table td {
+        padding: 10px 10px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      section { padding: 58px 0; }
+      h1 { font-size: clamp(32px, 11vw, 44px); }
+      h2 { font-size: clamp(26px, 8vw, 34px); }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .sticky-tabs-wrap::before,
+      .sticky-tabs-wrap::after,
+      .tabs-scroll-btn {
+        display: none;
+      }
+
+      .tabs-shell {
+        grid-template-columns: 1fr;
+        padding: 0;
+      }
+
+      .tabs {
+        padding: 12px 0 12px;
+        gap: 8px;
+      }
+
+      .tabs a {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .summary-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .summary-table th,
+      .summary-table td {
+        min-width: 160px;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .feature-image { cursor: default; }
+      .feature-magnifier { display: none !important; }
+    }
+    .nav-toggle { display:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--border-default); background:rgba(255,255,255,0.78); color:var(--text-primary); font-size:20px; line-height:1; align-items:center; justify-content:center; cursor:pointer; }
+    .mobile-nav { display:none; }
+    @media (max-width: 920px) {
+      .nav-toggle { display:inline-flex; }
+      .mobile-nav { position:fixed; top:78px; left:8px; right:8px; z-index:999; background:#fff; border:1px solid var(--border-subtle); border-radius:16px; box-shadow:0 16px 38px rgba(18,18,18,0.14); padding:12px; }
+      .mobile-nav.open { display:block; }
+      .mobile-nav-links { display:grid; gap:6px; }
+      .mobile-nav-links a { text-decoration:none; color:var(--text-secondary); font-size:14px; font-weight:600; padding:10px 12px; border-radius:10px; }
+      .mobile-nav-links a:hover { background:var(--bg-secondary); color:var(--text-primary); }
+      .mobile-nav-cta { display:grid; gap:8px; margin-top:10px; }
+      .mobile-nav-cta a { text-decoration:none; text-align:center; font-size:14px; font-weight:700; padding:10px 12px; border-radius:10px; }
+      .mobile-nav-cta .btn-mobile-secondary { border:1px solid var(--border-default); background:#fff; color:var(--text-secondary); }
+      .mobile-nav-cta .btn-mobile-primary { border:1px solid #121212; background:#121212; color:#fff; }
+      body.menu-open { overflow:hidden; }
+    }
+    @media (max-width: 760px) {
+      .mobile-nav { top:70px; left:6px; right:6px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/marketing/index.html" class="nav-logo">
+        <img class="nav-logo-icon" src="/penguin-logo.png" alt="" aria-hidden="true" loading="lazy" width="32" height="32" />
+        <span>PenguinScribe</span>
+      </a>
+      <div class="nav-links" aria-label="Core pages">
+        <a href="/marketing/index.html">Home</a>
+        <a href="/marketing/features.html" class="active">Features</a>
+        <a href="/marketing/pricing.html">Pricing</a>
+        <a href="/marketing/about.html">About</a>
+        <a href="/marketing/contact.html">Contact</a>
+        <a href="/marketing/blog.html">Blog</a>
+        <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+        <a href="/marketing/terms-of-service.html">Terms of Service</a>
+      </div>
+
+      <div class="nav-cta">
+        <a class="btn-nav-secondary" href="/login">Sign In</a>
+        <a class="btn-nav-primary" href="/marketing/contact.html">Start Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Open navigation menu">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobile-nav-menu" class="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="/marketing/index.html">Home</a>
+      <a href="/marketing/features.html">Features</a>
+      <a href="/marketing/pricing.html">Pricing</a>
+      <a href="/marketing/about.html">About</a>
+      <a href="/marketing/contact.html">Contact</a>
+      <a href="/marketing/blog.html">Blog</a>
+      <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+      <a href="/marketing/terms-of-service.html">Terms of Service</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a class="btn-mobile-secondary" href="/login">Sign In</a>
+      <a class="btn-mobile-primary" href="/marketing/contact.html">Start Free</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="section-label">Features</span>
+        <h1>Every Feature Your Organization Needs to Go From <span class="gradient-text">Audio to Action</span></h1>
+        <p>Penguin Scribe is not a single-feature tool. It is a complete platform — built to handle the full lifecycle of organizational audio: capture, transcription, formatting, collaboration, governance, and oversight.</p>
+        <p style="margin-top:12px;">Explore every module that ships with Penguin Scribe and see how they work together to give your teams speed and your organization control.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/marketing/contact.html">Request a Demo</a>
+          <a class="btn-secondary" href="/marketing/pricing.html">See Pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sticky-tabs-wrap">
+      <div class="container tabs-shell">
+        <button class="tabs-scroll-btn tabs-scroll-left" aria-label="Scroll feature list left">‹</button>
+        <div class="tabs">
+        <a href="#integrations">Integrations</a>
+        <a href="#recording">Recording</a>
+        <a href="#transcription">Transcription</a>
+        <a href="#advanced-features">Advanced Features</a>
+        <a href="#transcriptions">Transcriptions</a>
+        <a href="#formatting">Formatting</a>
+        <a href="#recordings-library">Recordings Library</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#notifications">Notifications</a>
+        <a href="#support">Support</a>
+        <a href="#audit-logs">Audit Logs</a>
+        <a href="#admin-controls">Admin Controls</a>
+        <a href="#security">Security</a>
+        <a href="#multi-tenant-architecture">Multi-Tenant Architecture</a>
+        </div>
+        <button class="tabs-scroll-btn tabs-scroll-right" aria-label="Scroll feature list right">›</button>
+      </div>
+    </div>
+
+    <section id="integrations" class="feature-section">
+      <div class="container">
+        <span class="section-label">Integrations</span>
+        <h2>Easy Integration With Existing EMR and Hospital Systems</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <p>Penguin Scribe is built to plug into existing clinical and hospital documentation workflows with minimal friction. Your teams can keep familiar EMR/EHR and HIS processes while adding faster audio-to-text operations.</p>
+            <p>Instead of forcing system replacement, Penguin Scribe supports practical integration paths so departments can adopt it in stages and maintain continuity in day-to-day patient documentation.</p>
+            <p>From transcription output handling to role-aware governance, the platform is structured for enterprise healthcare environments where security and auditability are non-negotiable.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Supports EMR/EHR and HIS-aligned documentation workflows</li>
+              <li>Phased deployment across teams, units, or locations</li>
+              <li>Structured transcript outputs for downstream system use</li>
+              <li>Role-based controls maintained during integration</li>
+              <li>Audit-ready operations for governed healthcare environments</li>
+              <li>Enterprise onboarding support for implementation planning</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Hospitals, diagnostics centers, and clinical teams that need modern transcription speed without rebuilding their existing core systems.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="recording" class="feature-section">
+      <div class="container">
+        <span class="section-label">Recording</span>
+        <h2>Capture Audio Instantly — No Software Required</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/recording-feature.png"
+              alt="Penguin Scribe voice recorder interface"
+              loading="lazy"
+            />
+            <p>Penguin Scribe's built-in browser recorder lets any team member start capturing audio with a single click — directly from Chrome, Edge, or any modern browser. No plugins, no downloads, no IT tickets.</p>
+            <p>The recording interface manages the full capture flow: start, pause, and stop controls with live state feedback. Once a recording is complete, users can preview playback before committing — so nothing gets saved that shouldn't be.</p>
+            <p>Saved recordings are automatically scoped to the user's company workspace, where they become part of the shared tenant recordings library and are instantly available for transcription.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>One-click in-browser audio capture with no installation required</li>
+              <li>Live recording state management with real-time feedback</li>
+              <li>Instant playback preview before saving</li>
+              <li>Audio saved directly to company-scoped cloud storage</li>
+              <li>Recording metadata captured automatically</li>
+              <li>Seamlessly feeds into the transcription pipeline</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Any team member who needs to capture meetings, interviews, consultations, briefings, or voice notes without friction.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="transcription" class="feature-section">
+      <div class="container">
+        <span class="section-label">Transcription</span>
+        <h2>From Audio File to Structured Text — In Seconds</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/transcription-feature.png"
+              alt="Penguin Scribe transcription interface"
+              loading="lazy"
+            />
+            <p>The transcription engine is the heart of Penguin Scribe. Upload an audio file or select any recording from the company library and the platform handles the rest — processing the audio through a configurable AI-assisted transcription pipeline and delivering clean, readable text.</p>
+            <p>The pipeline supports optional audio preprocessing through FFmpeg integration, including silence trimming and normalization, ensuring that transcription quality is not compromised by raw audio imperfections.</p>
+            <p>Transcription results are stored and linked to their source recording, building a connected record of every audio-to-text conversion in the organization's history.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Upload audio files directly for transcription</li>
+              <li>Select from saved company recordings as source</li>
+              <li>Configurable AI-assisted transcription pipeline</li>
+              <li>Optional FFmpeg silence trimming and normalization</li>
+              <li>Validation before processing</li>
+              <li>Dashboard-accessible transcription history with copy tools</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Anyone who regularly converts spoken content to text — from researchers and clinicians to legal teams and ops staff.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="advanced-features" class="feature-section">
+      <div class="container">
+        <span class="section-label">Advanced Features</span>
+        <h2>Built for High-Volume Teams That Need More Flexibility</h2>
+        <p>These advanced capabilities are available <strong>only in Pro and Enterprise plans</strong>.</p>
+
+        <div class="advanced-cards">
+          <article class="advanced-card">
+            <h3>Realtime Transcription</h3>
+            <p>See transcript output appear while audio is being captured, so teams can review and act faster during live sessions.</p>
+            <p>Realtime transcription usage is counted against your plan's monthly transcription-hour quota.</p>
+            <p>Ideal for consultations, operational briefings, and fast-turnaround documentation workflows where every minute matters.</p>
+            <span class="plan-lock">Pro and Enterprise Only</span>
+          </article>
+
+          <article class="advanced-card">
+            <h3>Isolated Recording Sessions</h3>
+            <p>Start a recording, stop it, create a completely new recording session, and later continue working with the previous audio whenever needed.</p>
+            <p>This supports interrupted workflows without losing continuity, making it easier for teams handling multiple parallel cases.</p>
+            <span class="plan-lock">Pro and Enterprise Only</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="transcriptions" class="feature-section">
+      <div class="container">
+        <span class="section-label">Transcriptions</span>
+        <h2>Review, Edit, and Organize Every Transcript in One Place</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/transcriptions-feature-exact.png"
+              alt="Penguin Scribe transcriptions interface"
+              loading="lazy"
+            />
+            <p>The Transcriptions module gives users and admins a centralized view of all transcription outputs within the company workspace. Filter, review, and act on transcription content without jumping between tools.</p>
+            <p>Where permissions allow, users can edit transcript content and file names after the fact — covering scenarios where transcription output needs post-processing correction or document naming conventions need to be enforced.</p>
+            <p>Every edit is traceable. The module is tightly integrated with the audit log system, so changes to transcription records leave a clear, timestamped trail that admins and superadmins can review at any time.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Centralized list view of all company outputs</li>
+              <li>Transcript and file-name editing (permission-gated)</li>
+              <li>Transcription history view per record</li>
+              <li>Audit-linked edit trail for accountability</li>
+              <li>Role and permission-aware visibility controls</li>
+              <li>Pagination-ready API for large libraries</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Teams that maintain active transcription output and need a governed workflow for review and management.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="formatting" class="feature-section">
+      <div class="container">
+        <span class="section-label">Formatting</span>
+        <h2>Refine Transcription Output for Real-World Use</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/login-mobile-preview.png"
+              alt="Penguin Scribe formatting interface"
+              loading="lazy"
+            />
+            <p>Raw transcription text is a starting point, not a finished document. Penguin Scribe's Formatting module gives users a dedicated workflow to refine and structure transcription output into polished, usable content.</p>
+            <p>The AI-assisted formatting path helps teams clean up sentence structure, apply consistent formatting conventions, and prepare transcription text for reports, documentation, case files, or downstream tool input — without manual copy-paste workflows outside the platform.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Dedicated post-transcription formatting workflow</li>
+              <li>AI-assisted refinement for structure and clarity</li>
+              <li>Structured output for downstream document use</li>
+              <li>Operates inside existing permission + audit framework</li>
+              <li>Accessible from navigation for authorized users</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Teams producing reports, clinical notes, legal documents, research summaries, or any structured text from transcribed audio.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="recordings-library" class="feature-section">
+      <div class="container">
+        <span class="section-label">Recordings Library</span>
+        <h2>One Centralized Library for Every Recording Your Team Saves</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/RECORDINGS%20LIBRARY%20IMAGE%20PLACEHOLDER.png"
+              alt="Penguin Scribe recordings library interface"
+              loading="lazy"
+            />
+            <p>Every recording saved within Penguin Scribe is stored in a company-scoped recordings library — visible to authorized team members, organized by metadata, and ready for playback or transcription at any time.</p>
+            <p>The library surfaces the full context of every recording without requiring users to leave the platform: who recorded it, when, how long it runs, and how large the file is. Playback is available directly within the library view.</p>
+            <p>Tenant isolation is strictly enforced — users only see recordings that belong to their organization, and visibility within the organization is further controlled by role and permission settings.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Centralized tenant-scoped recordings library</li>
+              <li>Metadata display: recorder, duration, size, timestamp</li>
+              <li>In-library audio playback</li>
+              <li>Direct link from recording to transcription output</li>
+              <li>Shared visibility within tenant by permission</li>
+              <li>Pagination-friendly for large libraries</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Any team that accumulates a growing audio library and needs it organized, searchable, and accessible.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="feature-section">
+      <div class="container">
+        <span class="section-label">Dashboard</span>
+        <h2>Your Workspace, Configured for How You Actually Work</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/DASHBOARD%20FEATURE%20IMAGE%20PLACEHOLDER.png"
+              alt="Penguin Scribe dashboard interface"
+              loading="lazy"
+            />
+            <p>The Penguin Scribe dashboard is the central hub for day-to-day operations. From here, users can upload audio for transcription, select a saved recording from the company library, view their latest transcription output, and access the history of all recent transcriptions.</p>
+            <p>Quick action buttons surface only the modules and workflows the user has permission to access — reducing interface noise and keeping focus on what is relevant. Admin users see additional team management blocks when their permissions allow.</p>
+            <p>The dashboard is permission-aware at every level: what appears, what is clickable, and what is actionable is all determined by the user's role and assigned permissions.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Audio upload directly from dashboard</li>
+              <li>Company recordings selector for source audio</li>
+              <li>Latest transcription with copy tools</li>
+              <li>Transcription history from same view</li>
+              <li>Permission-gated quick actions</li>
+              <li>Responsive role-aware layout</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Every user — from frontline team members to admins overseeing team activity and access.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="notifications" class="feature-section">
+      <div class="container">
+        <span class="section-label">Notifications</span>
+        <h2>Stay Informed Without Leaving the Platform</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/NOTIFICATIONS%20FEATURE%20IMAGE%20PLACEHOLDER.png"
+              alt="Penguin Scribe notifications interface"
+              loading="lazy"
+            />
+            <p>Penguin Scribe delivers in-app notifications to keep users informed about workflow events, task activity, and platform updates — all without external email threads or separate tools.</p>
+            <p>The notifications feed is user-specific and scoped to relevant activity. Notifications are retrievable, mark-as-read capable, and managed through a lifecycle-aware API that handles pagination and bounded behavior for reliability at scale.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>User-specific in-app notifications feed</li>
+              <li>Read/unread state management</li>
+              <li>Task lifecycle notifications</li>
+              <li>Cursor-based pagination</li>
+              <li>Bounded fallback behavior for resilience</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>All platform users — so important workflow events and system updates are not missed.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="feature-section">
+      <div class="container">
+        <span class="section-label">Support</span>
+        <h2>Support Is a Feature, Not an Afterthought</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/SUPPORT%20FEATURE%20IMAGE%20PLACEHOLDER.png"
+              alt="Penguin Scribe support interface"
+              loading="lazy"
+            />
+            <p>Penguin Scribe includes a built-in support messaging system so users and admins can raise issues, ask questions, and receive responses without leaving the platform.</p>
+            <p>From the user side, support messages can be submitted directly from the Support page. From the Superadmin Console, operators see open support messages, full conversation threads, and response controls from a dedicated management view.</p>
+            <p>No external ticketing integration is required to provide responsive, governed support across the platform user base.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>In-app support message submission</li>
+              <li>Full support conversation thread visibility</li>
+              <li>Superadmin-side support management</li>
+              <li>Message state lifecycle controls</li>
+              <li>Support interactions logged in audit context</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Users who need help quickly, and superadmins who need centralized support operations.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit-logs" class="feature-section">
+      <div class="container">
+        <span class="section-label">Audit Logs</span>
+        <h2>Complete Operational Traceability — Built Into the Platform</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/AUDIT%20LOGS%20FEATURE%20IMAGE%20PLACEHOLDER.png"
+              alt="Penguin Scribe audit logs interface"
+              loading="lazy"
+            />
+            <p>Every consequential action in Penguin Scribe generates an audit log entry. Logins, session events, edits, account changes, admin actions, and governance operations all leave a timestamped, actor-attributed record.</p>
+            <p>The Audit module surfaces records in a role-aware view: users/admins see tenant-relevant logs; superadmins see the full platform stream.</p>
+            <p>Bounded fallback behavior keeps the audit view functional even under missing Firestore index conditions.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Immutable-style records for consequential events</li>
+              <li>Actor attribution, target, timestamp, metadata</li>
+              <li>Tenant-scoped logs for users/admins</li>
+              <li>Platform-wide stream for superadmins</li>
+              <li>Resilient query behavior for reliability</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Admins, compliance teams, and superadmins who require high-confidence accountability.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-controls" class="feature-section">
+      <div class="container">
+        <span class="section-label">Admin Controls</span>
+        <h2>Full Visibility and Control Over Your Team — From Within the Platform</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/ADMIN%20CONTROLS%20FEATURE%20IMAGE%20PLACEHOLDER.png"
+              alt="Penguin Scribe admin controls interface"
+              loading="lazy"
+            />
+            <p>Penguin Scribe gives company admins a comprehensive user management interface to oversee every account in their organization. Invite users, assign roles, configure permissions, and manage account status — all without leaving the platform.</p>
+            <p>Permission management is granular. Admins can grant or restrict access to recordings, transcriptions, formatting, support, and audit modules without changing global role scope.</p>
+            <p>Tenant access policy adds a control layer that constrains effective permissions across the company.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Full company user listing and account status visibility</li>
+              <li>User role assignment (tenant scope)</li>
+              <li>Granular per-module permission management</li>
+              <li>Tenant access policy configuration</li>
+              <li>Account activation/deactivation controls</li>
+              <li>All actions logged in audit system</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Company admins onboarding teams and maintaining governed access without platform-operator dependency.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="feature-section">
+      <div class="container">
+        <span class="section-label">Security</span>
+        <h2>Every Session Verified. Every Request Guarded.</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <img
+              class="feature-image"
+              src="/marketing/SECURITY%20FEATURE%20IMAGE%20PLACEHOLDER.png"
+              alt="Penguin Scribe security interface"
+              loading="lazy"
+            />
+            <p>Authentication in Penguin Scribe is a multi-layer session security system designed to prevent unauthorized access, concurrent session abuse, and identity-based attacks.</p>
+            <p>Firebase Authentication verifies credentials, while Penguin Scribe adds server-tracked session tokens. If the same account logs in elsewhere, the previous session is invalidated and conflict handling forces controlled sign-out.</p>
+            <p>Mutating API calls are hardened with CSRF protections, rate-limiting, CSP headers, deny-by-default Firestore posture, and safe error contracts that avoid leaking sensitive internals.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Single-device active session enforcement</li>
+              <li>Server-issued and validated session tokens</li>
+              <li>CSRF origin + fetch-site validation</li>
+              <li>Configurable middleware-level rate limiting</li>
+              <li>CSP and browser hardening headers</li>
+              <li>Deny-by-default Firestore security rules</li>
+              <li>Controlled error handling and bounded queries</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>Every user, plus security and compliance teams that require defensible security posture in production.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="multi-tenant-architecture" class="feature-section">
+      <div class="container">
+        <span class="section-label">Multi-Tenant Architecture</span>
+        <h2>One Platform. Infinite Organizations. Complete Isolation.</h2>
+        <div class="feature-grid">
+          <div class="feature-main">
+            <video
+              id="multiTenantVideo"
+              class="feature-image"
+              src="/marketing/Untitled%20design.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline="true"
+              preload="metadata"
+              aria-label="Penguin Scribe multi-tenant architecture demo"
+            ></video>
+            <p>Penguin Scribe is architected as a true multi-tenant SaaS platform from the ground up. Every company operates in its own isolated workspace — independent data, controls, policies, and usage tracking.</p>
+            <p>Tenant isolation is enforced at every layer: API tenant checks, tenant-aware UI context, and Firestore rules that prevent cross-tenant data access.</p>
+            <p>This enables one deployment to serve many organizations simultaneously without cross-contamination.</p>
+          </div>
+          <aside class="feature-side">
+            <h4>Key Capabilities</h4>
+            <ul class="list">
+              <li>Isolation across recordings, transcriptions, users, and audits</li>
+              <li>Tenant-scoped authorization on every resource request</li>
+              <li>Independent per-tenant policies and usage limits</li>
+              <li>Tenant lifecycle from Superadmin Console</li>
+              <li>Role + permission inheritance respects tenant constraints</li>
+            </ul>
+            <h4 style="margin-top:18px;">Who Benefits</h4>
+            <p>SaaS operators serving multiple independent client organizations on a single governed platform.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <span class="section-label">Feature Summary</span>
+        <h2>The Complete Picture</h2>
+        <table class="summary-table">
+          <thead>
+            <tr><th>Feature</th><th>What It Does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>In-Browser Recording</td><td>Capture audio directly in the browser — no software needed</td></tr>
+            <tr><td>AI Transcription</td><td>Convert audio to structured text through a configurable pipeline</td></tr>
+            <tr><td>Transcription Management</td><td>Review, edit, and organize all transcription outputs</td></tr>
+            <tr><td>Post-Transcription Formatting</td><td>Refine and structure text for downstream use with AI assistance</td></tr>
+            <tr><td>Recordings Library</td><td>Centralized, searchable, tenant-scoped recording archive</td></tr>
+            <tr><td>Dashboard</td><td>Permission-aware workspace hub for daily workflows</td></tr>
+            <tr><td>Notifications</td><td>In-app, user-specific notifications for workflow events</td></tr>
+            <tr><td>Built-In Support</td><td>Support messaging between users and platform operators</td></tr>
+            <tr><td>Audit Logs</td><td>Immutable action trail for consequential platform events</td></tr>
+            <tr><td>Admin Controls</td><td>Granular user, role, and permission management for company admins</td></tr>
+            <tr><td>Session Security</td><td>Single-device enforcement, tracked tokens, and conflict handling</td></tr>
+            <tr><td>API Security</td><td>CSRF, rate limiting, CSP, and deny-by-default data rules</td></tr>
+            <tr><td>Multi-Tenant Architecture</td><td>Complete company isolation across data, access, and governance</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <span class="section-label">Next Step</span>
+        <h2>See Every Feature in Action</h2>
+        <p>The best way to understand what Penguin Scribe can do for your organization is to see it running with your workflows and your team structure in mind.</p>
+        <p style="margin-top:10px;">Request a demo and we will walk you through the platform from recording to governance — tailored to your use case.</p>
+        <div class="hero-actions" style="margin-top:20px;">
+          <a class="btn-primary" href="/marketing/contact.html">Request a Demo</a>
+          <a class="btn-secondary" href="/marketing/contact.html">Contact Us</a>
+        </div>
+        <p style="margin-top:14px; font-size:14px; color:var(--text-tertiary);">No commitment required. We will get back to you within one business day.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> PenguinScribe. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const tabs = document.querySelector('.tabs');
+    const stickyTabsWrap = document.querySelector('.sticky-tabs-wrap');
+    const tabsLeftButton = document.querySelector('.tabs-scroll-left');
+    const tabsRightButton = document.querySelector('.tabs-scroll-right');
+    const multiTenantVideo = document.getElementById('multiTenantVideo');
+    const featureImages = Array.from(document.querySelectorAll('.feature-image'));
+
+    const prefersHoverMagnifier = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let magnifier = null;
+    let magnifierMedia = null;
+    let magnifierVideo = null;
+    let activeFeatureTarget = null;
+    const magnifierSize = 176;
+    const magnifierZoom = 2.15;
+
+    if (prefersHoverMagnifier && featureImages.length > 0) {
+      magnifier = document.createElement('div');
+      magnifier.className = 'feature-magnifier';
+      magnifier.setAttribute('aria-hidden', 'true');
+      magnifier.dataset.mode = 'image';
+
+      magnifierMedia = document.createElement('div');
+      magnifierMedia.className = 'feature-magnifier-media';
+
+      magnifierVideo = document.createElement('video');
+      magnifierVideo.className = 'feature-magnifier-video';
+      magnifierVideo.muted = true;
+      magnifierVideo.loop = true;
+      magnifierVideo.autoplay = true;
+      magnifierVideo.playsInline = true;
+      magnifierVideo.setAttribute('webkit-playsinline', 'true');
+
+      magnifier.appendChild(magnifierMedia);
+      magnifier.appendChild(magnifierVideo);
+      document.body.appendChild(magnifier);
+
+      const hideMagnifier = () => {
+        activeFeatureTarget = null;
+        magnifier.classList.remove('is-visible');
+      };
+
+      const positionMagnifier = (clientX, clientY) => {
+        magnifier.style.left = `${clientX}px`;
+        magnifier.style.top = `${clientY}px`;
+      };
+
+      const updateFromImage = (target, relativeX, relativeY) => {
+        const rect = target.getBoundingClientRect();
+        const zoomedWidth = rect.width * magnifierZoom;
+        const zoomedHeight = rect.height * magnifierZoom;
+
+        const clampedX = Math.max(0, Math.min(relativeX, rect.width));
+        const clampedY = Math.max(0, Math.min(relativeY, rect.height));
+
+        const bgPosX = (clampedX / rect.width) * 100;
+        const bgPosY = (clampedY / rect.height) * 100;
+
+        magnifier.dataset.mode = 'image';
+        magnifierMedia.style.backgroundImage = `url("${target.currentSrc || target.src}")`;
+        magnifierMedia.style.backgroundSize = `${zoomedWidth}px ${zoomedHeight}px`;
+        magnifierMedia.style.backgroundPosition = `${bgPosX}% ${bgPosY}%`;
+      };
+
+      const updateFromVideo = (target, relativeX, relativeY) => {
+        const rect = target.getBoundingClientRect();
+        const zoomedWidth = rect.width * magnifierZoom;
+        const zoomedHeight = rect.height * magnifierZoom;
+        const clampedX = Math.max(0, Math.min(relativeX, rect.width));
+        const clampedY = Math.max(0, Math.min(relativeY, rect.height));
+
+        const tx = -(clampedX * magnifierZoom) + magnifierSize / 2;
+        const ty = -(clampedY * magnifierZoom) + magnifierSize / 2;
+
+        const source = target.currentSrc || target.src;
+        if (source && magnifierVideo.src !== source) {
+          magnifierVideo.src = source;
+          magnifierVideo.currentTime = target.currentTime || 0;
+          magnifierVideo.play().catch(() => {});
+        }
+
+        magnifier.dataset.mode = 'video';
+        magnifierVideo.style.width = `${zoomedWidth}px`;
+        magnifierVideo.style.height = `${zoomedHeight}px`;
+        magnifierVideo.style.transform = `translate(${tx}px, ${ty}px)`;
+      };
+
+      const handleMove = (event) => {
+        if (!activeFeatureTarget) return;
+
+        const rect = activeFeatureTarget.getBoundingClientRect();
+        const relX = event.clientX - rect.left;
+        const relY = event.clientY - rect.top;
+
+        positionMagnifier(event.clientX, event.clientY);
+
+        if (activeFeatureTarget.tagName === 'VIDEO') {
+          updateFromVideo(activeFeatureTarget, relX, relY);
+        } else {
+          updateFromImage(activeFeatureTarget, relX, relY);
+        }
+      };
+
+      featureImages.forEach((featureImage) => {
+        featureImage.addEventListener('mouseenter', (event) => {
+          activeFeatureTarget = featureImage;
+          magnifier.classList.add('is-visible');
+          handleMove(event);
+        });
+
+        featureImage.addEventListener('mousemove', handleMove);
+        featureImage.addEventListener('mouseleave', hideMagnifier);
+      });
+
+      window.addEventListener('scroll', hideMagnifier, { passive: true });
+      document.addEventListener('mouseleave', hideMagnifier);
+    }
+
+    if (tabs && stickyTabsWrap) {
+      if (tabsLeftButton) {
+        tabsLeftButton.addEventListener('click', () => {
+          tabs.scrollBy({ left: -280, behavior: 'smooth' });
+        });
+      }
+
+      if (tabsRightButton) {
+        tabsRightButton.addEventListener('click', () => {
+          tabs.scrollBy({ left: 280, behavior: 'smooth' });
+        });
+      }
+    }
+
+    if (multiTenantVideo) {
+      const keepPlaying = () => {
+        multiTenantVideo.play().catch(() => {});
+      };
+
+      multiTenantVideo.addEventListener('ended', () => {
+        multiTenantVideo.currentTime = 0;
+        keepPlaying();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          keepPlaying();
+        }
+      });
+
+      keepPlaying();
+    }
+  </script>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (!toggle || !menu) return;
+      const closeMenu = () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('menu-open', isOpen);
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 920) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+PENGUIN SCRIBE
+Enterprise-Ready Audio Transcription & Team Collaboration Platform
+
+Tagline Options
+1) Record. Transcribe. Collaborate. Securely.
+2) Turn company audio into searchable, actionable text.
+3) One platform for recording, transcription, governance, and scale.
+
+============================================================
+ABOUT THE PRODUCT
+============================================================
+Penguin Scribe is a secure multi-tenant web application that helps organizations record audio, transcribe speech to text, manage recordings, and collaborate across teams with strong role-based control.
+
+It is designed for companies that need:
+- fast transcription workflows,
+- team-level access controls,
+- centralized admin and superadmin governance,
+- auditability and operational security.
+
+============================================================
+WHO IT IS FOR
+============================================================
+- Healthcare teams
+- Legal and compliance teams
+- Operations and support teams
+- Research and interview-driven organizations
+- Any business that handles recurring audio-to-text work
+
+============================================================
+CORE MODULES
+============================================================
+1) Authentication & Session Security
+- Secure sign-in with Firebase Authentication
+- Single-device active session enforcement (session replacement protection)
+- Server-side session validation with conflict handling
+
+2) Record Page (Voice Capture)
+- In-browser audio recording
+- Instant audio preview before saving
+- Save recording directly into company storage scope
+
+3) Dashboard (Admin/User Workspace)
+- Upload audio for transcription
+- Select saved company recordings for transcription
+- Quick actions based on granted page access
+- Recent transcription history and copy tools
+- Permission-aware editing/history controls
+
+4) Recordings Module
+- Central recordings library by company tenant
+- Metadata visibility: recorder, duration, size, timestamp
+- Playback and transcription-linked insights
+- Shared availability within tenant according to access permissions
+
+5) Transcriptions Module
+- View and manage transcription outputs
+- File name and transcript edits (where allowed)
+- Historical trace and revert-ready audit context
+
+6) Formating Module
+- Text formatting workflow for post-transcription refinement
+- Structured output support for downstream use
+
+7) Notifications Module
+- In-app notification delivery
+- Cursor-ready retrieval and read/update handling
+
+8) Support Module
+- Built-in support messaging flow
+- Superadmin-side support visibility and management
+
+9) Audit Module
+- Tenant and superadmin audit log visibility (role-aware)
+- Action trace for edits, account activity, and governance events
+
+10) Superadmin Console
+- Platform-level dashboard statistics
+- Company (tenant) creation and management
+- Superadmin account management with root-controller policy
+- Superadmin audit and governance controls
+
+============================================================
+MULTI-TENANT ACCESS MODEL
+============================================================
+Role-based architecture:
+- SUPERADMIN: global platform visibility and governance
+- ADMIN: company-level management and policy-driven controls
+- USER: operational usage within assigned permissions
+
+Tenant isolation includes:
+- tenant-scoped access checks,
+- role + permission intersection logic,
+- controlled resource access across recordings/transcriptions/users.
+
+============================================================
+SECURITY HIGHLIGHTS
+============================================================
+- Content Security Policy (CSP) hardening
+- CSRF origin/fetch-site protection for mutating API calls
+- API rate limiting (configurable tiers)
+- Session conflict detection and forced logout on replacement
+- Firestore rules with explicit allow-list behavior
+- Server-side auth verification for protected endpoints
+- Safer error handling and bounded fallback strategies
+
+============================================================
+PERFORMANCE & RELIABILITY HIGHLIGHTS
+============================================================
+- Pagination-aware APIs
+- Reduced full-scan fallback behavior in critical paths
+- Bounded, resilient query fallbacks for index-missing scenarios
+- Usage-counter + real-aggregate balancing for accurate metrics
+- Build-verified deployment readiness
+
+============================================================
+AI / TRANSCRIPTION PIPELINE
+============================================================
+- Audio validation and upload controls
+- Optional FFmpeg-based preprocessing/silence-trim support
+- Transcription processing pipeline integration
+- Configurable model/provider settings
+
+============================================================
+TECH STACK
+============================================================
+Frontend & Fullstack Framework
+- Next.js (App Router)
+- React + TypeScript
+- Tailwind CSS
+
+Backend & Services
+- Next.js API routes
+- Firebase Authentication
+- Firestore Database
+- Firebase Storage
+- Optional Python recorder API support
+
+Libraries & Tooling
+- firebase / firebase-admin
+- music-metadata
+- ffmpeg-static
+- nodemailer
+- OpenAI SDK integration support
+
+============================================================
+DEPLOYMENT-FRIENDLY ARCHITECTURE
+============================================================
+Recommended hosting pattern:
+- Next.js app/API on Vercel
+- Firebase for Auth, Firestore, and Storage
+- Python service (if used) on Cloud Run
+
+Designed for scalable, environment-driven deployment with secure secret management.
+
+============================================================
+BUSINESS VALUE
+============================================================
+- Faster turnaround from raw audio to usable text
+- Better governance with audit trails and role controls
+- Improved collaboration with shared tenant recordings
+- Lower operational friction through centralized admin tooling
+- Production-oriented security and reliability posture
+
+============================================================
+SAMPLE CTA BLOCK (FOR FLYER FOOTER)
+============================================================
+Ready to modernize your organization’s audio workflow?
+Deploy Penguin Scribe and give your teams a secure, scalable transcription platform.
+
+Contact:
+- Product Team: [Add your email]
+- Demo Request: [Add your link]
+- Website: [Add your domain]
+
+============================================================
+SHORT VERSION (OPTIONAL BACK-OF-FLYER COPY)
+============================================================
+Penguin Scribe is a secure, multi-tenant audio transcription platform for modern organizations.
+
+✔ Record audio in-browser
+✔ Transcribe and format content quickly
+✔ Share recordings across company teams (permission-based)
+✔ Govern access with role-based controls
+✔ Monitor operations with audit logs and superadmin oversight
+
+From recording to searchable text—Penguin Scribe helps teams move faster with confidence.

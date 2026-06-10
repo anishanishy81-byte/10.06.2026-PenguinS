@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSuperAdmin() {
+      return signedIn() && request.auth.token.role == "SUPERADMIN";
+    }
+
+    function sameTenant(tenantId) {
+      return signedIn() && request.auth.token.tenantId == tenantId;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.role == "ADMIN";
+    }
+
+    // Client app reads tenant transcriptions in dashboard via Firestore SDK.
+    // Writes are server-only through API routes.
+    match /transcriptions/{transcriptionId} {
+      allow read: if isSuperAdmin() || sameTenant(resource.data.tenantId);
+      allow write: if false;
+    }
+
+    // Notifications may be read in client contexts for the same signed-in user.
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.recipientId == request.auth.uid;
+      allow write: if false;
+    }
+
+    // Admin dashboard listens to tenant usage in realtime.
+    // Restrict reads to same-tenant admins and superadmins.
+    match /tenants/{tenantId} {
+      allow read: if isSuperAdmin() || (isAdmin() && sameTenant(tenantId));
+      allow write: if false;
+    }
+
+    // All other collections are server-only (Admin SDK bypasses rules).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

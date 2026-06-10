@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/penguin-logo.png" />
+  <title>AI Audio Transcription Software | Penguin Scribe</title>
+  <meta name="description" content="Penguin Scribe's AI audio transcription software converts spoken recordings into accurate, structured text — handling medical terminology, legal language, and domain-specific vocabulary that generic tools routinely miss." />
+  <meta name="keywords" content="AI transcription software, automated audio transcription, speech-to-text software, medical transcription AI, legal transcription software, accurate audio transcription, enterprise transcription platform, clinical dictation transcription, AI voice-to-text" />
+  <link rel="canonical" href="https://penguinscribe.com/features/ai-transcription" />
+  <meta property="og:title" content="AI Audio Transcription Software That Gets Domain Language Right" />
+  <meta property="og:description" content="Stop correcting transcription errors. Penguin Scribe's AI transcription engine is built for professionals who depend on accurate terminology — pathologists, clinicians, legal teams, researchers, and enterprise documentation teams." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://penguinscribe.com/features/ai-transcription" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+    :root { --bg-primary:#fff; --bg-secondary:#f8f8f8; --bg-card:#fff; --border-subtle:#e8e8e8; --border-default:#ddd; --text-primary:#121212; --text-secondary:#3f3f3f; --text-tertiary:#696969; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg-primary); color:var(--text-primary); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; line-height:1.65; overflow-x:hidden; }
+
+    .navbar { position:fixed; top:12px; left:12px; right:12px; height:72px; z-index:1000; backdrop-filter:blur(26px) saturate(190%); -webkit-backdrop-filter:blur(26px) saturate(190%); background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.34)); border:1px solid rgba(255,255,255,.55); border-radius:999px; box-shadow:0 12px 34px rgba(18,18,18,.12), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.28); overflow:hidden; }
+    .nav-container { max-width:1240px; margin:0 auto; padding:0 26px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-logo { display:flex; align-items:flex-end; gap:10px; text-decoration:none; color:var(--text-primary); font-family:'Sora',sans-serif; font-weight:700; font-size:18px; white-space:nowrap; }
+    .nav-logo-icon { width:32px; height:32px; object-fit:contain; display:block; transform:translateY(2px); }
+    .nav-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center; }
+    .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:13px; font-weight:500; padding:8px 10px; border-radius:999px; transition:all .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text-primary); background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); }
+    .nav-cta { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+    .btn-nav-secondary { color:var(--text-secondary); border:1px solid var(--border-default); background:rgba(255,255,255,.45); padding:8px 14px; font-size:14px; border-radius:999px; text-decoration:none; }
+    .btn-nav-primary { background:linear-gradient(180deg,#222,#111); color:#fff; padding:9px 16px; font-size:14px; font-weight:600; border-radius:999px; text-decoration:none; }
+
+    .container { max-width:1180px; margin:0 auto; padding:0 24px; }
+    main { padding-top:100px; }
+    section { padding:72px 0; }
+    .hero { background:linear-gradient(135deg,#fff 0%,#f8f8f8 55%,#f3f3f3 100%); border-bottom:1px solid var(--border-subtle); padding:56px 0 44px; }
+    .section-label { display:inline-flex; align-items:center; gap:8px; background:#f2f2f2; border:1px solid #e5e5e5; border-radius:100px; font-size:12px; font-weight:600; padding:6px 12px; margin-bottom:18px; font-family:'JetBrains Mono',monospace; }
+    h1,h2,h3,h4 { font-family:'Sora',sans-serif; color:var(--text-primary); letter-spacing:-.02em; }
+    h1 { font-size:clamp(36px,4.8vw,58px); line-height:1.08; margin-bottom:14px; }
+    h2 { font-size:clamp(28px,3.4vw,42px); line-height:1.14; margin-bottom:12px; }
+    h3 { font-size:22px; margin-bottom:10px; }
+    p { font-size:17px; color:var(--text-secondary); }
+    .hero-copy p + p { margin-top:10px; }
+    .hero-actions { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { border:1px solid var(--border-default); border-radius:10px; background:#fff; color:var(--text-primary); padding:11px 15px; font-size:14px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn.primary { background:#121212; color:#fff; border-color:#121212; }
+    .trust-line { margin-top:12px; font-size:14px; color:var(--text-tertiary); border-left:3px solid var(--border-default); padding-left:12px; }
+
+    .content-wrap { display:grid; grid-template-columns:280px minmax(0,1fr); gap:18px; align-items:start; }
+    .toc { position:sticky; top:96px; border:1px solid var(--border-subtle); border-radius:14px; background:#fff; padding:14px; max-height:calc(100vh - 120px); overflow:auto; }
+    .toc h3 { font-size:15px; margin-bottom:8px; }
+    .toc a { display:block; color:var(--text-secondary); text-decoration:none; border-radius:8px; padding:6px 8px; font-size:13px; line-height:1.35; }
+    .toc a:hover { background:#f6f6f6; color:var(--text-primary); }
+
+    .card { border:1px solid var(--border-subtle); border-radius:16px; background:#fff; padding:18px; }
+    .card + .card { margin-top:12px; }
+    .anchor-title { scroll-margin-top:108px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px; margin-bottom:10px; }
+    .anchor-title a { color:inherit; text-decoration:none; }
+    .anchor-title a:hover { text-decoration:underline; text-underline-offset:4px; }
+    .card ul,.card ol { margin:10px 0 10px 20px; display:grid; gap:7px; color:var(--text-secondary); font-size:16px; }
+
+    .table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+    table { width:100%; min-width:660px; border-collapse:collapse; border:1px solid var(--border-subtle); border-radius:12px; overflow:hidden; background:#fff; }
+    th,td { text-align:left; border-bottom:1px solid var(--border-subtle); padding:10px 12px; font-size:14px; color:var(--text-secondary); vertical-align:top; word-break:break-word; }
+    th { background:#f8f8f8; color:var(--text-primary); font-family:'Sora',sans-serif; font-size:13px; }
+
+    .faq-item + .faq-item { margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-default); }
+    .kicker { margin-top:10px; font-size:14px; color:var(--text-tertiary); }
+    .footer { border-top:1px solid var(--border-subtle); padding:24px 0 36px; color:var(--text-tertiary); font-size:14px; margin-top:12px; }
+
+    @media (max-width:1080px){ .content-wrap{grid-template-columns:1fr;} .toc{position:static; max-height:none;} }
+    @media (max-width:920px){ .navbar{top:8px;left:8px;right:8px;height:64px;} .nav-container{padding:0 16px;} .nav-logo{font-size:16px;} .nav-logo-icon{width:28px;height:28px;} .nav-links,.nav-cta{display:none;} main{padding-top:86px;} section{padding:58px 0;} .hero{padding:42px 0 26px;} table{min-width:620px;} }
+    @media (max-width:760px){ .container{padding:0 16px;} .navbar{top:6px;left:6px;right:6px;height:60px;} .nav-container{padding:0 14px;} .nav-logo{font-size:15px;gap:8px;} .nav-logo-icon{width:24px;height:24px;} main{padding-top:78px;} .hero{padding:34px 0 22px;} .section-label{margin-bottom:12px;font-size:11px;} h1{font-size:clamp(30px,9.4vw,38px);} h2{font-size:24px;} h3{font-size:19px;} p{font-size:15px;} .toc{display:none;} .card{padding:12px;border-radius:14px;} .card ul,.card ol{margin-left:18px;font-size:14px;} .hero-actions{flex-direction:column;align-items:stretch;} .hero-actions .btn{width:100%;} table{min-width:0;width:100%;table-layout:fixed;} th,td{font-size:12px;padding:8px;} }
+    .nav-toggle { display:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--border-default); background:rgba(255,255,255,0.78); color:var(--text-primary); font-size:20px; line-height:1; align-items:center; justify-content:center; cursor:pointer; }
+    .mobile-nav { display:none; }
+    @media (max-width:920px){ .nav-toggle{display:inline-flex;} .mobile-nav{position:fixed;top:78px;left:8px;right:8px;z-index:999;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;box-shadow:0 16px 38px rgba(18,18,18,.14);padding:12px;} .mobile-nav.open{display:block;} .mobile-nav-links{display:grid;gap:6px;} .mobile-nav-links a{text-decoration:none;color:var(--text-secondary);font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;} .mobile-nav-links a:hover{background:var(--bg-secondary);color:var(--text-primary);} .mobile-nav-cta{display:grid;gap:8px;margin-top:10px;} .mobile-nav-cta a{text-decoration:none;text-align:center;font-size:14px;font-weight:700;padding:10px 12px;border-radius:10px;} .mobile-nav-cta .btn-mobile-secondary{border:1px solid var(--border-default);background:#fff;color:var(--text-secondary);} .mobile-nav-cta .btn-mobile-primary{border:1px solid #121212;background:#121212;color:#fff;} body.menu-open{overflow:hidden;} }
+    @media (max-width:760px){ .mobile-nav{top:70px;left:6px;right:6px;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/marketing/index.html" class="nav-logo">
+        <img class="nav-logo-icon" src="/penguin-logo.png" alt="" aria-hidden="true" loading="lazy" width="32" height="32" />
+        <span>PenguinScribe</span>
+      </a>
+      <div class="nav-links" aria-label="Core pages">
+        <a href="/marketing/index.html">Home</a>
+        <a href="/marketing/features.html" class="active">Features</a>
+        <a href="/marketing/pricing.html">Pricing</a>
+        <a href="/marketing/about.html">About</a>
+        <a href="/marketing/contact.html">Contact</a>
+        <a href="/marketing/blog.html">Blog</a>
+        <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+        <a href="/marketing/terms-of-service.html">Terms of Service</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn-nav-secondary" href="/login">Sign In</a>
+        <a class="btn-nav-primary" href="/marketing/contact.html">Start Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Open navigation menu">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobile-nav-menu" class="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="/marketing/index.html">Home</a>
+      <a href="/marketing/features.html">Features</a>
+      <a href="/marketing/pricing.html">Pricing</a>
+      <a href="/marketing/about.html">About</a>
+      <a href="/marketing/contact.html">Contact</a>
+      <a href="/marketing/blog.html">Blog</a>
+      <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+      <a href="/marketing/terms-of-service.html">Terms of Service</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a class="btn-mobile-secondary" href="/login">Sign In</a>
+      <a class="btn-mobile-primary" href="/marketing/contact.html">Start Free</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-copy">
+        <span class="section-label">AI Transcription</span>
+        <h1>AI Audio Transcription Software Accurate Enough for the Language Your Team Actually Uses</h1>
+        <p>Medical terminology. Legal phrasing. Research notation. Technical vocabulary.</p>
+        <p>The transcription engine that gets domain language right — so your team spends time reviewing, not correcting.</p>
+        <p>Penguin Scribe converts recorded audio into clean, structured text using AI-assisted transcription built for professional environments.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+          <a class="btn" href="/marketing/pricing.html">View Pricing</a>
+        </div>
+        <p class="trust-line">Built from a real clinical workflow. Deployed in production. 50%+ reduction in documentation turnaround time for pathology teams.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container content-wrap">
+        <aside class="toc" aria-label="Page sections">
+          <h3>On this page</h3>
+          <a href="#what-is">What Is AI Audio Transcription?</a>
+          <a href="#accuracy">Why Accuracy Matters</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#features">Feature Details</a>
+          <a href="#limits">Plan Limits</a>
+          <a href="#technical">Technical Requirements</a>
+          <a href="#faq">FAQ</a>
+          <a href="#closing">Closing CTA</a>
+        </aside>
+
+        <div>
+          <article class="card" id="what-is">
+            <h2 class="anchor-title"><a href="#what-is">What Is AI Audio Transcription Software?</a></h2>
+            <p>AI audio transcription software converts spoken recordings into written text automatically through machine learning and speech recognition models.</p>
+            <p>Modern engines handle natural speech patterns, accents, irregular sentence structures, and domain vocabulary far better than older rules-based systems.</p>
+            <p>The difference is most visible in specialist speech: pathology dictation, legal citations, scientific notation, and technical procedural language.</p>
+            <p>Penguin Scribe is built for teams who cannot afford general-purpose transcription inaccuracies.</p>
+          </article>
+
+          <article class="card" id="accuracy">
+            <h2 class="anchor-title"><a href="#accuracy">Why Transcription Accuracy Matters More Than Speed</a></h2>
+            <p>Speed is easy to claim. Professional usefulness depends on output accuracy.</p>
+            <p>For critical records, a 5–10% error rate is unacceptable and forces full manual correction before use.</p>
+            <h3>Three Layers of the Accuracy Problem</h3>
+            <ol>
+              <li><strong>Domain Vocabulary:</strong> specialist terms are often phonetically approximated by general models.</li>
+              <li><strong>Proper Nouns and Named References:</strong> identifiers, case names, and codes require exact capture.</li>
+              <li><strong>Structured Dictation Patterns:</strong> professional speech follows document logic beyond isolated words.</li>
+            </ol>
+            <p>Penguin Scribe's transcription engine is designed and deployed specifically for these contexts.</p>
+          </article>
+
+          <article class="card" id="how-it-works">
+            <h2 class="anchor-title"><a href="#how-it-works">How Penguin Scribe's AI Transcription Engine Works</a></h2>
+            <h3>Step 1 — Audio Capture</h3>
+            <ul>
+              <li><strong>Standard recording:</strong> tap to start/stop in-browser.</li>
+              <li><strong>Hands-free recording:</strong> voice commands (Start / Stop / Finish).</li>
+            </ul>
+            <p>Both modes save directly to tenant workspace with attribution and timestamp.</p>
+            <h3>Step 2 — Transcription Submission</h3>
+            <p>Authorized users submit from recordings library/dashboard in one action.</p>
+            <h3>Step 3 — AI Processing</h3>
+            <p>Pipeline handles natural speech, technical vocabulary, structured dictation, and moderate background noise.</p>
+            <h3>Step 4 — Review and Edit</h3>
+            <p>In-platform transcript review/editing with audit attribution.</p>
+            <h3>Step 5 — Formatting (Optional)</h3>
+            <p>Send reviewed transcript to the <a href="/marketing/features.html#formatting">AI formatting module</a> for document structure.</p>
+            <h3>Step 6 — Storage and Access</h3>
+            <p>Final transcript stays linked to source recording with permission-scoped access and full <a href="/marketing/features.html#audit-logs">audit trail</a>.</p>
+          </article>
+
+          <article class="card" id="use-cases">
+            <h2 class="anchor-title"><a href="#use-cases">AI Transcription for Every Professional Team</a></h2>
+            <h3>Pathology and Clinical Labs</h3>
+            <p>Specialist terminology and diagnostic descriptors are captured for structured reporting workflows.</p>
+            <h3>Healthcare Documentation</h3>
+            <p>Clinical notes, referrals, summaries, and reports transcribed and formatted inside secure workspace.</p>
+            <h3>Legal Teams</h3>
+            <p>Legal dictation with citations and named references reviewed and finalized in-platform.</p>
+            <h3>Researchers and Academic Teams</h3>
+            <p>Interview/field/focus group audio transcribed quickly for faster analysis cycles.</p>
+            <h3>Corporate and Operations</h3>
+            <p>Meeting and briefing volume converted to searchable documentation with access controls.</p>
+            <h3>Individual Professionals</h3>
+            <p>Starter plan enables affordable, browser-based transcription without dedicated IT deployment.</p>
+          </article>
+
+          <article class="card" id="comparison">
+            <h2 class="anchor-title"><a href="#comparison">How Penguin Scribe AI Transcription Compares to Generic Alternatives</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th></th><th>General-Purpose Apps</th><th>Basic Speech-to-Text APIs</th><th>Penguin Scribe AI Transcription</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Domain-specific vocabulary</strong></td><td>⚠️ Limited</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Medical/legal terminology accuracy</strong></td><td>⚠️ Variable</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Workspace-governed storage</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Role-based team permissions</strong></td><td>⚠️ Some</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Audit trail</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Hands-free integration</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>AI formatting post-transcription</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Penguin Scribe unifies recording, transcription, review, formatting, and governance in one platform.</p>
+          </article>
+
+          <article class="card" id="features">
+            <h2 class="anchor-title"><a href="#features">What You Get With Penguin Scribe AI Transcription</a></h2>
+            <ul>
+              <li><strong>AI-powered speech-to-text engine</strong> for professional dictation and domain vocabulary.</li>
+              <li><strong>In-platform review and editing</strong> with tracked corrections.</li>
+              <li><strong>Recordings library integration</strong> across standard and hands-free capture.</li>
+              <li><strong>Role-based team access</strong> and permission controls.</li>
+              <li><strong>Optional AI formatting</strong> for document-ready output.</li>
+              <li><strong>History and versioning</strong> with recoverable change trail.</li>
+              <li><strong>Enterprise security</strong> with tenant isolation and strong controls.</li>
+              <li><strong>Scalable plans</strong> from individual to enterprise volumes.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="limits">
+            <h2 class="anchor-title"><a href="#limits">Transcription Capacity Across Plans</a></h2>
+            <p>Monthly transcription allowance is measured in AI-processed transcription hours.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Plan</th><th>Monthly Transcription</th><th>Users Included</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Starter</strong></td><td>1.5 hours</td><td>1 Admin + 1 User</td></tr>
+                  <tr><td><strong>Pro</strong></td><td>5 hours</td><td>2 Admins + 2 Users</td></tr>
+                  <tr><td><strong>Enterprise</strong></td><td>Custom</td><td>Custom</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>See the <a href="/marketing/pricing.html">Pricing page</a> for full plan details.</p>
+          </article>
+
+          <article class="card" id="technical">
+            <h2 class="anchor-title"><a href="#technical">Technical Requirements for AI Audio Transcription</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Requirement</th><th>Details</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Platform account</strong></td><td>Valid account with transcription permission</td></tr>
+                  <tr><td><strong>Audio source</strong></td><td>Recordings captured in Penguin Scribe (standard or hands-free)</td></tr>
+                  <tr><td><strong>Browser</strong></td><td>Current Chrome, Edge, Firefox, Safari</td></tr>
+                  <tr><td><strong>Internet</strong></td><td>Required for processing and storage</td></tr>
+                  <tr><td><strong>Operating system</strong></td><td>Windows, macOS, Linux, Android, iOS with supported browser</td></tr>
+                  <tr><td><strong>No software installation</strong></td><td>Fully browser-based</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="kicker">Accuracy is influenced by recording quality. Use a quiet environment and quality microphone for best results.</p>
+          </article>
+
+          <article class="card" id="faq">
+            <h2 class="anchor-title"><a href="#faq">Frequently Asked Questions About AI Audio Transcription</a></h2>
+            <div class="faq-item"><h3>How accurate is Penguin Scribe's AI transcription?</h3><p>It is calibrated for professional dictation and domain language. Accuracy depends on source audio quality and terminology density.</p></div>
+            <div class="faq-item"><h3>Can it handle medical terminology?</h3><p>Yes, clinical and pathology vocabulary handling is a core design requirement.</p></div>
+            <div class="faq-item"><h3>Can it handle legal language and citations?</h3><p>Yes, legal dictation patterns and terminology are supported, with best results from clear pacing and diction.</p></div>
+            <div class="faq-item"><h3>Who can submit recordings for transcription?</h3><p>Any user with the required permissions configured by the organization administrator.</p></div>
+            <div class="faq-item"><h3>Can transcripts be edited after delivery?</h3><p>Yes, directly in-platform with audit-tracked edits.</p></div>
+            <div class="faq-item"><h3>Is content used to train AI models?</h3><p>No. Penguin Scribe Terms prohibit use of customer recordings/transcripts for AI training.</p></div>
+            <div class="faq-item"><h3>Is it compliant with GDPR / DPDP / CCPA?</h3><p>Platform provides governance/security controls, while legal compliance duties and consent obligations remain with your organization. See <a href="/marketing/privacy-policy.html">Privacy Policy</a>.</p></div>
+          </article>
+
+          <article class="card" id="closing">
+            <h2 class="anchor-title"><a href="#closing">Accurate AI Transcription for Professional Teams — in One Platform</a></h2>
+            <p>If your audio contains specialist vocabulary, you need a transcription platform built for that vocabulary. Generic tools get close. Penguin Scribe is built to get it right.</p>
+            <p>See the transcription pipeline in action with a live demo tailored to your team's use case and industry.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+              <a class="btn" href="/marketing/features.html">View All Features</a>
+              <a class="btn" href="/marketing/pricing.html">See Pricing</a>
+            </div>
+            <p class="kicker">No commitment required. We will respond within one business day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> PenguinScribe. All rights reserved.</div>
+  </footer>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Penguin Scribe — AI Audio Transcription",
+      "applicationCategory": "BusinessApplication",
+      "description": "AI audio transcription software for professional teams. Converts recorded speech to accurate text — handling medical, legal, and domain-specific vocabulary for clinical, legal, research, and corporate teams.",
+      "operatingSystem": "Web Browser",
+      "offers": {"@type": "Offer", "url": "https://penguinscribe.com/pricing"},
+      "featureList": [
+        "AI-powered speech-to-text transcription",
+        "Domain-specific vocabulary accuracy",
+        "Medical and legal terminology handling",
+        "In-platform transcript review and editing",
+        "Role-based access and team permissions",
+        "Integrated with hands-free recording",
+        "AI formatting post-transcription",
+        "Audit trail on all transcription actions",
+        "Tenant-isolated secure storage"
+      ],
+      "publisher": {"@type": "Organization", "name": "Penguin Biotechnologies PVT LTD", "url": "https://penguinscribe.com"}
+    }
+  </script>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (!toggle || !menu) return;
+      const closeMenu = () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('menu-open', isOpen);
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 920) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>

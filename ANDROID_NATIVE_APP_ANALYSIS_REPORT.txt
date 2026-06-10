@@ -1,0 +1,232 @@
+ANDROID NATIVE APP ANALYSIS REPORT
+Date: 2026-03-05
+Scope: android-native-app/
+
+============================================================
+1) EXECUTIVE SUMMARY
+============================================================
+
+The Android module is a native Jetpack Compose app connected to the existing web backend.
+Current implementation is a login + recording-focused MVP with:
+- Firebase Auth sign-in (native SDK)
+- Backend session registration/profile fetch
+- Encrypted local session persistence
+- Native recording UI (manual + hands-free voice commands)
+- Upload recordings to web backend API
+
+Current status:
+- Build is failing in current code state (compile error in AppRoot animation imports/usage).
+- There is duplicate/legacy recording architecture in codebase (two parallel recording stacks, one inactive).
+- At least one latent compile/runtime issue likely remains after first build fix (AuthViewModel does not define saveRecording while AppRoot calls it).
+
+
+============================================================
+2) PROJECT STRUCTURE AND TECH STACK
+============================================================
+
+Build/config:
+- Gradle Kotlin DSL (AGP 8.7.3, Kotlin 2.0.21)
+- compileSdk/targetSdk 35, minSdk 26
+- Compose enabled
+- Firebase BOM + firebase-auth-ktx
+- OkHttp for backend calls
+- AndroidX Security Crypto (EncryptedSharedPreferences)
+- Picovoice Porcupine dependency included
+
+Key files:
+- android-native-app/app/build.gradle.kts
+- android-native-app/app/src/main/AndroidManifest.xml
+- android-native-app/app/src/main/java/com/penguinscribe/nativeapp/MainActivity.kt
+- android-native-app/app/src/main/java/com/penguinscribe/nativeapp/ui/AppRoot.kt
+- android-native-app/app/src/main/java/com/penguinscribe/nativeapp/ui/AuthViewModel.kt
+- android-native-app/app/src/main/java/com/penguinscribe/nativeapp/data/AuthRepository.kt
+- android-native-app/app/src/main/java/com/penguinscribe/nativeapp/data/SecureSessionStore.kt
+- android-native-app/app/src/main/java/com/penguinscribe/nativeapp/service/HandsFreeCommandService.kt
+
+
+============================================================
+3) ARCHITECTURE ANALYSIS
+============================================================
+
+UI and state:
+- MainActivity hosts Compose and creates AuthViewModel.
+- AppRoot controls 3 states:
+  - Splash
+  - Login
+  - LoggedIn -> recording page
+- AuthViewModel owns auth/session state (StateFlow) and login UI state.
+
+Data layer:
+- AuthRepository is the network + auth gateway:
+  - FirebaseAuth signInWithEmailAndPassword()
+  - POST /api/auth/session (stores backend session)
+  - GET /api/auth/profile (loads role/tenant/permissions)
+  - POST /api/recordings (multipart upload)
+
+Local persistence:
+- SecureSessionStore stores idToken, uid, email, optional sessionToken using EncryptedSharedPreferences.
+
+Service layer:
+- Active hands-free path uses HandsFreeCommandService:
+  - Android SpeechRecognizer loop
+  - Parses spoken phrases to command intents (start/stop/finish)
+  - Broadcasts command/status/error to UI
+
+
+============================================================
+4) AUTH + SESSION FLOW
+============================================================
+
+Implemented flow:
+1. User enters email/password in native login UI.
+2. FirebaseAuth signs in and returns ID token.
+3. App calls backend /api/auth/session with Bearer token and Origin header.
+4. App receives sessionToken (if backend returns it).
+5. App calls /api/auth/profile with Bearer + optional X-Session-Token.
+6. App stores session securely and enters LoggedIn state.
+7. On app relaunch bootstrap reads stored session and refetches profile.
+
+Observations:
+- Session bootstrap relies on still-valid ID token; no refresh-token renewal flow implemented.
+- Sign-out clears local store only; no backend session revoke call is made.
+
+
+============================================================
+5) RECORDING + SAVE FLOW
+============================================================
+
+In active AppRoot flow:
+- Records local audio via MediaRecorder to cache .m4a file.
+- Supports manual controls and speech-command controls.
+- Allows preview with MediaPlayer.
+- Upload path calls backend /api/recordings with multipart body:
+  - name
+  - duration
+  - audio file
+  - Authorization: Bearer <idToken>
+  - X-Session-Token when available
+
+Microphone/device handling:
+- Runtime mic permission checks
+- Input device (microphone) selection supported for API 23+
+- Notification permission requested for Android 13+
+
+
+============================================================
+6) HANDS-FREE IMPLEMENTATION STATUS
+============================================================
+
+There are two distinct hands-free implementations in source:
+
+A) ACTIVE PATH (used by AppRoot)
+- HandsFreeCommandService (SpeechRecognizer)
+- Foreground service listening and broadcasting commands
+- Start/stop/finish parsing from recognition text
+
+B) LEGACY/ALTERNATE PATH (currently not wired into main flow)
+- HandsFreeRecordingService (Porcupine keyword spotting + AudioRecord + WAV file writing)
+- Referenced by a separate UI file RecordPageScreen.kt
+- This screen is not used by MainActivity/AppRoot route
+- Service is not declared in AndroidManifest.xml
+
+Additional note:
+- IntentParser.kt and MediaRecorderController.kt currently contain only "// Removed".
+
+Conclusion:
+- Codebase has architectural drift (old and new hands-free paths coexisting).
+
+
+============================================================
+7) BUILD/COMPILATION STATUS
+============================================================
+
+Observed from existing build logs:
+- :app:compileDebugKotlin fails in AppRoot.kt with unresolved animation symbol errors around animateFloat.
+- Build does not currently produce a debug APK successfully.
+
+Likely additional blocker after first fix:
+- AppRoot calls authViewModel.saveRecording(...), but AuthViewModel currently does not define saveRecording().
+- This is expected to fail compilation once current earlier errors are resolved.
+
+
+============================================================
+8) SECURITY + PRIVACY REVIEW
+============================================================
+
+Good:
+- Local session data stored in EncryptedSharedPreferences.
+- Backend calls carry Firebase ID token.
+- Optional backend session token header supported.
+- Foreground service used for microphone listening.
+
+Risks / gaps:
+- No explicit token refresh flow for expired ID tokens.
+- Sign-out does not revoke backend server session token.
+- Origin header is manually set by client; this is not a trust boundary by itself.
+- App manifest has android:allowBackup="true" (review if sensitive data policy requires disabling backups).
+- Logging/errors may surface backend details to UI strings.
+
+
+============================================================
+9) API CONTRACT ALIGNMENT WITH WEB APP
+============================================================
+
+Endpoints used by native app align with web backend APIs:
+- /api/auth/session
+- /api/auth/profile
+- /api/recordings
+
+Headers/patterns:
+- Authorization: Bearer <Firebase ID token>
+- X-Session-Token: optional session binding
+
+Data contract assumptions in app:
+- /api/auth/profile returns profile.role and permissions.pages.record
+- /api/auth/session returns sessionToken field in JSON body
+
+
+============================================================
+10) MAINTAINABILITY FINDINGS
+============================================================
+
+1. Duplicate recording UIs/services create confusion and higher bug risk.
+2. README states "Identity Toolkit REST" but implementation uses FirebaseAuth native SDK.
+3. build-native logs indicate current branch is not in a build-green state.
+4. Some source files are placeholders ("// Removed") and should be cleaned if intentionally deprecated.
+
+
+============================================================
+11) PRIORITIZED NEXT ACTIONS
+============================================================
+
+Priority 1 (must fix):
+1. Resolve AppRoot compile errors (animation import/API mismatch).
+2. Implement AuthViewModel.saveRecording() (or change AppRoot to call repository through existing VM function).
+3. Run ./gradlew :app:assembleDebug and restore green build.
+
+Priority 2 (stabilize architecture):
+1. Choose one hands-free pipeline:
+   - Keep HandsFreeCommandService path, or
+   - Keep Porcupine HandsFreeRecordingService path
+2. Remove unused path and stale files.
+3. Ensure manifest/services match chosen architecture.
+
+Priority 3 (security/session hardening):
+1. Add token refresh strategy.
+2. Add backend session revoke on sign-out (DELETE /api/auth/session).
+3. Re-evaluate allowBackup policy.
+
+Priority 4 (product parity):
+1. Native recordings list + transcriptions pages.
+2. Better upload retry and offline handling.
+3. Structured error mapping and user-friendly failure states.
+
+
+============================================================
+12) OVERALL READINESS
+============================================================
+
+Current readiness: Early functional MVP, not production-ready yet.
+Reason: build currently failing and architecture split between active and legacy recording stacks.
+
+Once compile blockers and architecture consolidation are completed, the module can move to integration hardening and feature parity.

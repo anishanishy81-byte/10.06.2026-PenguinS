@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /superadmin
+Disallow: /dashboard
+Disallow: /record
+Disallow: /recordings
+Disallow: /sessions
+Disallow: /transcriptions
+Disallow: /usage
+Disallow: /billing
+Disallow: /notifications
+Disallow: /profile
+Disallow: /audit
+Disallow: /updates
+Disallow: /login
+
+Host: https://penguinscribe.com
+
+Sitemap: https://penguinscribe.com/sitemap.xml

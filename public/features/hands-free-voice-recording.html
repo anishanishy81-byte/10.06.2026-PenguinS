@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/penguin-logo.png" />
+  <title>Hands-Free Voice Recording Software | Penguin Scribe</title>
+  <meta name="description" content="Penguin Scribe's hands-free voice recording software lets you capture audio with simple voice commands — no keyboard, no screen taps. Built for clinical teams, legal professionals, and researchers who cannot stop to touch a device." />
+  <meta name="keywords" content="hands-free voice recording software, hands-free audio recording, voice-controlled recording, hands-free transcription, clinical dictation software, glove-friendly recording, voice command recording, hands-free documentation tool" />
+  <link rel="canonical" href="https://penguinscribe.com/features/hands-free-voice-recording" />
+  <meta property="og:title" content="Hands-Free Voice Recording Software for Professional Teams" />
+  <meta property="og:description" content="Record audio using only your voice. Start, pause, and finish recordings with spoken commands — purpose-built for clinicians, legal professionals, and researchers who work with their hands occupied." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://penguinscribe.com/features/hands-free-voice-recording" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f8f8;
+      --bg-card: #ffffff;
+      --border-subtle: #e8e8e8;
+      --border-default: #dddddd;
+      --border-hover: #cfcfcf;
+      --text-primary: #121212;
+      --text-secondary: #3f3f3f;
+      --text-tertiary: #696969;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      height: 72px;
+      z-index: 1000;
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.34) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      box-shadow: 0 12px 34px rgba(18, 18, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 26px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+      transform: translateY(2px);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.62);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .btn-nav-secondary {
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+      background: rgba(255, 255, 255, 0.45);
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav-secondary:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: var(--bg-secondary);
+    }
+
+    .btn-nav-primary {
+      background: linear-gradient(180deg, #222 0%, #111 100%);
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    main { padding-top: 100px; }
+    section { padding: 72px 0; }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 55%, #f3f3f3 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 56px 0 44px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f2f2f2;
+      border: 1px solid #e5e5e5;
+      color: var(--text-primary);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      margin-bottom: 18px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Sora', sans-serif;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(36px, 4.8vw, 58px); line-height: 1.08; margin-bottom: 14px; }
+    h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.14; margin-bottom: 12px; }
+    h3 { font-size: 22px; margin-bottom: 10px; }
+    h4 { font-size: 18px; margin-bottom: 10px; }
+    p { font-size: 17px; color: var(--text-secondary); }
+
+    .hero-copy { max-width: 980px; }
+    .hero-copy p + p { margin-top: 10px; }
+
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text-primary);
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn.primary {
+      background: #121212;
+      color: #fff;
+      border-color: #121212;
+    }
+
+    .trust-line {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--text-tertiary);
+      border-left: 3px solid var(--border-default);
+      padding-left: 12px;
+    }
+
+    .content-wrap {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 96px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px;
+      max-height: calc(100vh - 120px);
+      overflow: auto;
+    }
+
+    .toc h3 { font-size: 15px; margin-bottom: 8px; }
+    .toc a {
+      display: block;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .toc a:hover { background: #f6f6f6; color: var(--text-primary); }
+
+    .card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      background: #fff;
+      padding: 18px;
+    }
+
+    .card + .card { margin-top: 12px; }
+
+    .summary-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+      margin-bottom: 12px;
+    }
+
+    .anchor-title {
+      scroll-margin-top: 108px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .anchor-title a { text-decoration: none; color: inherit; }
+    .anchor-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .card ul,
+    .card ol {
+      margin: 10px 0 10px 20px;
+      display: grid;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    th,
+    td {
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      vertical-align: top;
+      word-break: break-word;
+    }
+
+    th {
+      background: #f8f8f8;
+      color: var(--text-primary);
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+    }
+
+    .kicker {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-tertiary);
+    }
+
+    .faq-item + .faq-item {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-default);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 24px 0 36px;
+      color: var(--text-tertiary);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .content-wrap { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+    }
+
+    @media (max-width: 920px) {
+      .navbar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        height: 64px;
+      }
+
+      .nav-container { padding: 0 16px; }
+      .nav-logo { font-size: 16px; }
+      .nav-logo-icon { width: 28px; height: 28px; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+
+      main { padding-top: 86px; }
+      section { padding: 58px 0; }
+      .hero { padding: 42px 0 26px; }
+      table { min-width: 620px; }
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 16px; }
+
+      .navbar {
+        top: 6px;
+        left: 6px;
+        right: 6px;
+        height: 60px;
+      }
+
+      .nav-container { padding: 0 14px; }
+      .nav-logo { font-size: 15px; gap: 8px; }
+      .nav-logo-icon { width: 24px; height: 24px; }
+
+      main { padding-top: 78px; }
+      .hero { padding: 34px 0 22px; }
+
+      .section-label {
+        margin-bottom: 12px;
+        font-size: 11px;
+      }
+
+      h1 { font-size: clamp(30px, 9.4vw, 38px); line-height: 1.12; }
+      h2 { font-size: 24px; }
+      h3 { font-size: 19px; }
+      p { font-size: 15px; }
+
+      .toc { display: none; }
+      .card { padding: 12px; border-radius: 14px; }
+      .card ul,
+      .card ol {
+        margin-left: 18px;
+        font-size: 14px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      table {
+        min-width: 0;
+        width: 100%;
+        table-layout: fixed;
+      }
+
+      th,
+      td {
+        font-size: 12px;
+        padding: 8px 8px;
+      }
+    }
+    .nav-toggle { display:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--border-default); background:rgba(255,255,255,0.78); color:var(--text-primary); font-size:20px; line-height:1; align-items:center; justify-content:center; cursor:pointer; }
+    .mobile-nav { display:none; }
+    @media (max-width:920px){ .nav-toggle{display:inline-flex;} .mobile-nav{position:fixed;top:78px;left:8px;right:8px;z-index:999;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;box-shadow:0 16px 38px rgba(18,18,18,.14);padding:12px;} .mobile-nav.open{display:block;} .mobile-nav-links{display:grid;gap:6px;} .mobile-nav-links a{text-decoration:none;color:var(--text-secondary);font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;} .mobile-nav-links a:hover{background:var(--bg-secondary);color:var(--text-primary);} .mobile-nav-cta{display:grid;gap:8px;margin-top:10px;} .mobile-nav-cta a{text-decoration:none;text-align:center;font-size:14px;font-weight:700;padding:10px 12px;border-radius:10px;} .mobile-nav-cta .btn-mobile-secondary{border:1px solid var(--border-default);background:#fff;color:var(--text-secondary);} .mobile-nav-cta .btn-mobile-primary{border:1px solid #121212;background:#121212;color:#fff;} body.menu-open{overflow:hidden;} }
+    @media (max-width:760px){ .mobile-nav{top:70px;left:6px;right:6px;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/marketing/index.html" class="nav-logo">
+        <img class="nav-logo-icon" src="/penguin-logo.png" alt="" aria-hidden="true" loading="lazy" width="32" height="32" />
+        <span>PenguinScribe</span>
+      </a>
+      <div class="nav-links" aria-label="Core pages">
+        <a href="/marketing/index.html">Home</a>
+        <a href="/marketing/features.html" class="active">Features</a>
+        <a href="/marketing/pricing.html">Pricing</a>
+        <a href="/marketing/about.html">About</a>
+        <a href="/marketing/contact.html">Contact</a>
+        <a href="/marketing/blog.html">Blog</a>
+        <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+        <a href="/marketing/terms-of-service.html">Terms of Service</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn-nav-secondary" href="/login">Sign In</a>
+        <a class="btn-nav-primary" href="/marketing/contact.html">Start Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Open navigation menu">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobile-nav-menu" class="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="/marketing/index.html">Home</a>
+      <a href="/marketing/features.html">Features</a>
+      <a href="/marketing/pricing.html">Pricing</a>
+      <a href="/marketing/about.html">About</a>
+      <a href="/marketing/contact.html">Contact</a>
+      <a href="/marketing/blog.html">Blog</a>
+      <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+      <a href="/marketing/terms-of-service.html">Terms of Service</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a class="btn-mobile-secondary" href="/login">Sign In</a>
+      <a class="btn-mobile-primary" href="/marketing/contact.html">Start Free</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-copy">
+        <span class="section-label">Hands-Free Recording</span>
+        <h1>Hands-Free Voice Recording Software Built for Professionals Who Cannot Stop to Touch a Screen</h1>
+        <p>Say “Start.” Dictate. Say “Finish.” That is the entire recording workflow.</p>
+        <p>Penguin Scribe's hands-free recording mode lets pathologists, clinicians, legal professionals, and researchers capture audio without touching a keyboard, mouse, or screen — so nothing interrupts the work that matters.</p>
+        <p>Designed for the workflows where traditional recording tools fail: gloved hands in a clinical lab, active dictation in a hearing room, fieldwork where devices cannot be handled mid-task.</p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+          <a class="btn" href="/marketing/features.html">See All Features</a>
+        </div>
+
+        <p class="trust-line">Trusted by clinical teams. Built from a real pathology lab workflow. Deployed in production.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container content-wrap">
+        <aside class="toc" aria-label="Page sections">
+          <h3>On this page</h3>
+          <a href="#what-is">What Is Hands-Free Voice Recording?</a>
+          <a href="#why-tools-fail">Why Standard Tools Fail</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#feature-details">Feature Details</a>
+          <a href="#technical">Technical Requirements</a>
+          <a href="#faq">FAQ</a>
+          <a href="#closing-cta">Closing CTA</a>
+        </aside>
+
+        <div>
+          <article class="card summary-card">
+            <h2 class="anchor-title"><a href="#what-is">What Is Hands-Free Voice Recording Software?</a></h2>
+            <p>Hands-free voice recording software allows users to control a recording session entirely through spoken voice commands — without physically interacting with a device, app, or interface.</p>
+            <p>Instead of tapping a button to start recording, pressing a key to pause, or clicking to stop, the user speaks a command and the software responds. The recording session is controlled by the voice of the person using it.</p>
+            <p>For most professionals, this seems like a convenience feature. For a pathologist mid-gross, a surgeon in a procedural environment, or a lawyer in an active deposition, it is a fundamental functional requirement — not a preference.</p>
+            <p>Penguin Scribe implements hands-free recording as a core platform capability, not an add-on. It is built into the same recording workflow that integrates directly with the <a href="/marketing/features.html#transcription">AI-assisted transcription</a> pipeline, the <a href="/marketing/features.html#recordings-library">company recordings library</a>, and the full governance framework of the platform.</p>
+          </article>
+
+          <article class="card" id="why-tools-fail">
+            <h2 class="anchor-title"><a href="#why-tools-fail">Why Standard Recording Tools Do Not Work for Every Team</a></h2>
+            <p>Most voice recording applications are designed around one assumption: the person recording can freely interact with their device at any point during the session.</p>
+            <p>Tap to start. Tap to pause. Tap to stop. Review. Save.</p>
+            <p>For knowledge workers at a desk, this is adequate. For clinical and professional teams in physically demanding or procedurally strict environments, this assumption breaks down immediately.</p>
+
+            <h3>The Gloves Problem</h3>
+            <p>A pathologist performing gross examination handles specimens and instruments throughout the procedure. Hands are occupied and gloved. Touching a keyboard or screen introduces hygiene risk and workflow disruption.</p>
+            <p>The same constraint applies in surgical documentation, post-mortems, laboratory specimen preparation, and any workflow requiring continuous physical engagement and sterile technique.</p>
+
+            <h3>The Continuous-Task Problem</h3>
+            <ul>
+              <li>A legal professional dictating during a hearing or review session</li>
+              <li>A researcher conducting a field interview</li>
+              <li>A site inspector recording observations while moving through a location</li>
+              <li>A surgeon dictating intraoperative notes while instruments are in use</li>
+            </ul>
+            <p>In each case, the recording tool needs to fit around the workflow — not the other way around.</p>
+
+            <h3>The Consequence of Getting This Wrong</h3>
+            <ul>
+              <li>Less precise starts/stops create noisy edges and gaps</li>
+              <li>Delayed dictation increases latency and missed details</li>
+              <li>Extra assistant coordination introduces cost and error sources</li>
+              <li>Teams revert to handwritten notes that must be typed later</li>
+            </ul>
+            <p>Each adaptation costs time, accuracy, or both. Hands-free voice recording eliminates them.</p>
+          </article>
+
+          <article class="card" id="how-it-works">
+            <h2 class="anchor-title"><a href="#how-it-works">How Hands-Free Recording Works in Penguin Scribe</a></h2>
+            <p>Penguin Scribe's hands-free mode is intentionally simple — because complexity under procedural conditions is a failure mode.</p>
+
+            <h3>The Three Voice Commands</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Voice Command</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>“Start”</strong></td><td>Begins the recording session</td></tr>
+                  <tr><td><strong>“Stop”</strong></td><td>Pauses the recording</td></tr>
+                  <tr><td><strong>“Finish”</strong></td><td>Ends the session and saves the recording</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>What Happens in the Background</h3>
+            <p>When hands-free mode is active, Penguin Scribe listens for control commands while simultaneously capturing dictated audio.</p>
+            <p>The command detection layer is separate from dictation capture, so natural speech and domain-specific language do not inadvertently trigger controls.</p>
+
+            <h3>Saving the Recording</h3>
+            <p>When the user says “Finish,” the recording is saved automatically to the tenant workspace with recorder attribution, timestamp, duration, and file size.</p>
+            <ul>
+              <li>Recorder name and account attribution</li>
+              <li>Timestamp</li>
+              <li>Duration and file size</li>
+              <li>Immediate availability in recordings library</li>
+            </ul>
+            <p>From there, any authorized team member can submit it for transcription according to <a href="/marketing/features.html#admin-controls">role-based access controls</a>.</p>
+
+            <h3>Switching Between Hands-Free and Manual</h3>
+            <p>Both hands-free and manual recording modes are available in the same interface. No settings changes are needed to switch.</p>
+          </article>
+
+          <article class="card" id="use-cases">
+            <h2 class="anchor-title"><a href="#use-cases">Who Uses Hands-Free Voice Recording Software — and Why</a></h2>
+
+            <h3>Use Case 1: Pathology and Clinical Laboratory Teams</h3>
+            <p><strong>The Workflow:</strong> Pathologists need real-time capture during gross examination.</p>
+            <p><strong>The Problem:</strong> Note-taking and later typing add delay; gloved hands prevent mid-procedure device interaction.</p>
+            <p><strong>With Penguin Scribe:</strong> Say “Start,” dictate continuously, say “Finish,” then transcribe into structured text.</p>
+            <p><strong>The Result:</strong> No note-taker dependency during grossing and significantly faster report workflows.</p>
+
+            <h3>Use Case 2: Healthcare Professionals — Clinical Dictation</h3>
+            <p><strong>The Workflow:</strong> Clinicians dictate notes, referrals, summaries, and reports frequently.</p>
+            <p><strong>The Problem:</strong> Device interaction between consultations creates friction.</p>
+            <p><strong>With Penguin Scribe:</strong> Voice-only start/pause/finish in-browser capture into secure workspace.</p>
+            <p><strong>The Result:</strong> Faster documentation and higher detail fidelity close to point of care.</p>
+
+            <h3>Use Case 3: Legal Professionals</h3>
+            <p><strong>The Workflow:</strong> Dictation-heavy hearings, reviews, interviews, and case prep.</p>
+            <p><strong>The Problem:</strong> Dedicated dictation hardware is expensive; phone interaction is disruptive.</p>
+            <p><strong>With Penguin Scribe:</strong> Continuous voice-controlled recording in browser with immediate transcription.</p>
+            <p><strong>The Result:</strong> Faster note capture, fewer interruptions, secure governed storage.</p>
+
+            <h3>Use Case 4: Researchers and Interview Teams</h3>
+            <p><strong>The Workflow:</strong> Interview and field-study audio capture.</p>
+            <p><strong>The Problem:</strong> Visible device interaction can alter participant dynamics.</p>
+            <p><strong>With Penguin Scribe:</strong> Low-visibility voice-controlled capture and rapid transcription turnaround.</p>
+            <p><strong>The Result:</strong> More natural sessions and faster analysis workflows.</p>
+          </article>
+
+          <article class="card" id="comparison">
+            <h2 class="anchor-title"><a href="#comparison">Hands-Free Voice Recording vs. Traditional Recording Approaches</a></h2>
+            <p>Most organizations handling voice-to-text workflows use one of three approaches. Here is how they compare to Penguin Scribe's hands-free recording.</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Generic Recording Apps</th>
+                    <th>Dedicated Dictation Hardware</th>
+                    <th>Penguin Scribe Hands-Free</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>No physical interaction required</strong></td><td>❌</td><td>⚠️ Partial (foot pedal)</td><td>✅ Full voice command control</td></tr>
+                  <tr><td><strong>Works in a browser — no hardware needed</strong></td><td>⚠️ Some</td><td>❌ Requires dedicated device</td><td>✅</td></tr>
+                  <tr><td><strong>Saves directly to organizational workspace</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Integrated with AI transcription pipeline</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Role-based access and team sharing</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Audit trail on all recordings</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Tenant-isolated and enterprise-secure</strong></td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Works alongside standard recording mode</strong></td><td>N/A</td><td>N/A</td><td>✅</td></tr>
+                  <tr><td><strong>No additional hardware cost</strong></td><td>✅</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Suitable for clinical / gloved-hand use</strong></td><td>❌</td><td>⚠️ Limited</td><td>✅</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Penguin Scribe combines complete voice control, browser-based capture, transcription integration, and governed team workspace in one platform.</p>
+          </article>
+
+          <article class="card" id="feature-details">
+            <h2 class="anchor-title"><a href="#feature-details">What You Get With Penguin Scribe Hands-Free Recording</a></h2>
+            <ul>
+              <li><strong>Voice Command Control:</strong> Start, pause, and finish with spoken commands only.</li>
+              <li><strong>Browser-Based Capture:</strong> Works on modern browsers with no app install or extra hardware.</li>
+              <li><strong>Intelligent Command Detection:</strong> Distinguishes control commands from dictation content.</li>
+              <li><strong>Automatic Workspace Sync:</strong> Saved recordings are attributed and available to authorized team members.</li>
+              <li><strong>Instant Transcription Availability:</strong> Submit immediately for <a href="/marketing/features.html#transcription">AI-assisted transcription</a>.</li>
+              <li><strong>Manual Mode Also Available:</strong> Same interface, no configuration switch required.</li>
+              <li><strong>Role-Based Access and Team Sharing:</strong> Access aligned to administrator permissions.</li>
+              <li><strong>Full Audit Trail:</strong> Recording activity is logged in <a href="/marketing/features.html#audit-logs">audit trail</a>.</li>
+              <li><strong>Enterprise-Grade Security:</strong> Session controls, CSRF protection, rate limits, and secure storage posture.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="technical">
+            <h2 class="anchor-title"><a href="#technical">Technical Requirements for Hands-Free Recording</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Requirement</th><th>Details</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Browser</strong></td><td>Any modern browser with microphone API support (Chrome, Edge, Firefox, Safari)</td></tr>
+                  <tr><td><strong>Microphone</strong></td><td>Device microphone or external USB/Bluetooth microphone</td></tr>
+                  <tr><td><strong>Internet Connection</strong></td><td>Required for authentication and saving recordings</td></tr>
+                  <tr><td><strong>Operating System</strong></td><td>Windows, macOS, Linux, Android, iOS with compatible browser</td></tr>
+                  <tr><td><strong>Platform Account</strong></td><td>Valid Penguin Scribe account with recording permissions</td></tr>
+                  <tr><td><strong>No additional hardware</strong></td><td>No foot pedal or proprietary dictation device required</td></tr>
+                  <tr><td><strong>No software installation</strong></td><td>Runs fully in-browser</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="kicker">Hands-free recording requires microphone access permission in the browser. This permission is required for both hands-free and standard recording modes.</p>
+          </article>
+
+          <article class="card" id="faq">
+            <h2 class="anchor-title"><a href="#faq">Frequently Asked Questions About Hands-Free Voice Recording</a></h2>
+
+            <div class="faq-item">
+              <h4>What voice commands does Penguin Scribe use for hands-free recording?</h4>
+              <p>“Start” begins recording, “Stop” pauses, and “Finish” ends and saves the session.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Does hands-free mode work in a clinical environment with background noise?</h4>
+              <p>Yes, it is designed for professional environments. For best results, use clear commands and, where needed, a directional microphone.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Can control commands be mistaken for dictated content?</h4>
+              <p>The platform separates command detection from dictation capture and uses context-aware handling to reduce unintended triggers.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Do I need special hardware?</h4>
+              <p>No. Standard laptop/device microphones, USB microphones, or Bluetooth headsets are sufficient.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Can I switch between hands-free and manual mode?</h4>
+              <p>Yes. Both modes are available in the same interface without reconfiguration.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Are hands-free recordings stored the same as manual recordings?</h4>
+              <p>Yes. They are saved in the same organizational workspace with the same metadata, access controls, and transcription workflow.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Who can access hands-free recordings?</h4>
+              <p>Access follows your organization's permission settings configured by administrators.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Is hands-free recording available on all plans?</h4>
+              <p>Yes, it is available across <a href="/marketing/pricing.html">Starter, Pro, and Enterprise</a>.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>How does hands-free recording integrate with transcription?</h4>
+              <p>Saved recordings appear in the recordings library and can be submitted immediately for transcription by authorized users.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Is it suitable for GDPR or DPDP compliance?</h4>
+              <p>Penguin Scribe provides enterprise security and governance controls, but legal compliance and consent obligations remain your organization's responsibility. See <a href="/marketing/privacy-policy.html">Privacy Policy</a>.</p>
+            </div>
+
+            <div class="faq-item">
+              <h4>Can hands-free recording be used on mobile devices?</h4>
+              <p>Yes, on modern mobile browsers with microphone access support.</p>
+            </div>
+          </article>
+
+          <article class="card" id="closing-cta">
+            <h2 class="anchor-title"><a href="#closing-cta">Ready to Eliminate the Friction From Your Recording Workflow?</a></h2>
+            <p>If your team records audio in environments where physical device interaction is impractical, Penguin Scribe's hands-free mode is built for exactly that workflow.</p>
+            <p>See it in action with a live demo tailored to your team's use case.</p>
+
+            <div class="hero-actions">
+              <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+              <a class="btn" href="/marketing/features.html">View All Features</a>
+              <a class="btn" href="/marketing/pricing.html">See Pricing</a>
+            </div>
+
+            <p class="kicker">No commitment required. We will get back to you within one business day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> PenguinScribe. All rights reserved.
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Penguin Scribe — Hands-Free Voice Recording",
+      "applicationCategory": "BusinessApplication",
+      "description": "Hands-free voice recording software for clinical, legal, and research teams. Control audio recording sessions entirely by voice — no screen interaction required.",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://penguinscribe.com/pricing"
+      },
+      "featureList": [
+        "Voice command recording control",
+        "Hands-free start, pause, and finish",
+        "Browser-based capture",
+        "AI transcription integration",
+        "Organizational workspace sync",
+        "Role-based access control",
+        "Audit trail"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Penguin Biotechnologies PVT LTD",
+        "url": "https://penguinscribe.com"
+      }
+    }
+  </script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (!toggle || !menu) return;
+      const closeMenu = () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('menu-open', isOpen);
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 920) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>

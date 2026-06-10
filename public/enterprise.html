@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/penguin-logo.png" />
+  <title>Enterprise Transcription Platform | Penguin Scribe</title>
+  <meta name="description" content="Penguin Scribe is an enterprise transcription platform built for the security, governance, and scale demands of large organisations. Tenant-isolated storage, role-based access, full audit logging, and AI transcription — in one governed workspace." />
+  <meta name="keywords" content="Enterprise Transcription Platform, enterprise transcription software, AI transcription for enterprises, secure enterprise transcription, multi-tenant transcription platform, enterprise audio transcription, business transcription software, enterprise dictation platform, team transcription software, enterprise speech-to-text, governed transcription platform" />
+  <link rel="canonical" href="https://penguinscribe.com/enterprise" />
+  <meta property="og:title" content="Enterprise Transcription Platform — Secure, Governed, and Built to Scale" />
+  <meta property="og:description" content="Penguin Scribe's enterprise transcription platform gives large organisations accurate AI transcription, complete audit trails, tenant-isolated data governance, and role-based access controls — deployable across departments without IT overhead." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://penguinscribe.com/enterprise" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+    :root { --bg-primary:#fff; --bg-secondary:#f8f8f8; --bg-card:#fff; --border-subtle:#e8e8e8; --border-default:#ddd; --text-primary:#121212; --text-secondary:#3f3f3f; --text-tertiary:#696969; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg-primary); color:var(--text-primary); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; line-height:1.65; overflow-x:hidden; }
+
+    .navbar { position:fixed; top:12px; left:12px; right:12px; height:72px; z-index:1000; backdrop-filter:blur(26px) saturate(190%); -webkit-backdrop-filter:blur(26px) saturate(190%); background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.34)); border:1px solid rgba(255,255,255,.55); border-radius:999px; box-shadow:0 12px 34px rgba(18,18,18,.12), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.28); overflow:hidden; }
+    .nav-container { max-width:1240px; margin:0 auto; padding:0 26px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-logo { display:flex; align-items:flex-end; gap:10px; text-decoration:none; color:var(--text-primary); font-family:'Sora',sans-serif; font-weight:700; font-size:18px; white-space:nowrap; }
+    .nav-logo-icon { width:32px; height:32px; object-fit:contain; display:block; transform:translateY(2px); }
+    .nav-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center; }
+    .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:13px; font-weight:500; padding:8px 10px; border-radius:999px; transition:all .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text-primary); background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); }
+    .nav-cta { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+    .btn-nav-secondary { color:var(--text-secondary); border:1px solid var(--border-default); background:rgba(255,255,255,.45); padding:8px 14px; font-size:14px; border-radius:999px; text-decoration:none; }
+    .btn-nav-primary { background:linear-gradient(180deg,#222,#111); color:#fff; padding:9px 16px; font-size:14px; font-weight:600; border-radius:999px; text-decoration:none; }
+
+    .container { max-width:1180px; margin:0 auto; padding:0 24px; }
+    main { padding-top:100px; }
+    section { padding:72px 0; }
+    .hero { background:linear-gradient(135deg,#fff 0%,#f8f8f8 55%,#f3f3f3 100%); border-bottom:1px solid var(--border-subtle); padding:56px 0 44px; }
+    .section-label { display:inline-flex; align-items:center; gap:8px; background:#f2f2f2; border:1px solid #e5e5e5; border-radius:100px; font-size:12px; font-weight:600; padding:6px 12px; margin-bottom:18px; font-family:'JetBrains Mono',monospace; }
+    h1,h2,h3,h4 { font-family:'Sora',sans-serif; color:var(--text-primary); letter-spacing:-.02em; }
+    h1 { font-size:clamp(34px,4.6vw,56px); line-height:1.08; margin-bottom:14px; }
+    h2 { font-size:clamp(27px,3.3vw,40px); line-height:1.14; margin-bottom:12px; }
+    h3 { font-size:22px; margin-bottom:10px; }
+    p { font-size:17px; color:var(--text-secondary); }
+    .hero-copy p + p { margin-top:10px; }
+    .hero-actions { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { border:1px solid var(--border-default); border-radius:10px; background:#fff; color:var(--text-primary); padding:11px 15px; font-size:14px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn.primary { background:#121212; color:#fff; border-color:#121212; }
+    .trust-line { margin-top:12px; font-size:14px; color:var(--text-tertiary); border-left:3px solid var(--border-default); padding-left:12px; }
+
+    .content-wrap { display:grid; grid-template-columns:290px minmax(0,1fr); gap:18px; align-items:start; }
+    .toc { position:sticky; top:96px; border:1px solid var(--border-subtle); border-radius:14px; background:#fff; padding:14px; max-height:calc(100vh - 120px); overflow:auto; }
+    .toc h3 { font-size:15px; margin-bottom:8px; }
+    .toc a { display:block; color:var(--text-secondary); text-decoration:none; border-radius:8px; padding:6px 8px; font-size:13px; line-height:1.35; }
+    .toc a:hover { background:#f6f6f6; color:var(--text-primary); }
+
+    .card { border:1px solid var(--border-subtle); border-radius:16px; background:#fff; padding:18px; }
+    .card + .card { margin-top:12px; }
+    .anchor-title { scroll-margin-top:108px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px; margin-bottom:10px; }
+    .anchor-title a { color:inherit; text-decoration:none; }
+    .anchor-title a:hover { text-decoration:underline; text-underline-offset:4px; }
+    .card ul,.card ol { margin:10px 0 10px 20px; display:grid; gap:7px; color:var(--text-secondary); font-size:16px; }
+    .card p + p { margin-top:10px; }
+    .split-title { margin-top:12px; }
+
+    .table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+    table { width:100%; min-width:760px; border-collapse:collapse; border:1px solid var(--border-subtle); border-radius:12px; overflow:hidden; background:#fff; }
+    th,td { text-align:left; border-bottom:1px solid var(--border-subtle); padding:10px 12px; font-size:14px; color:var(--text-secondary); vertical-align:top; word-break:break-word; }
+    th { background:#f8f8f8; color:var(--text-primary); font-family:'Sora',sans-serif; font-size:13px; }
+
+    .faq-item + .faq-item { margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-default); }
+    .kicker { margin-top:10px; font-size:14px; color:var(--text-tertiary); }
+    .footer { border-top:1px solid var(--border-subtle); padding:24px 0 36px; color:var(--text-tertiary); font-size:14px; margin-top:12px; }
+
+    @media (max-width:1080px){ .content-wrap{grid-template-columns:1fr;} .toc{position:static; max-height:none;} }
+    @media (max-width:920px){ .navbar{top:8px;left:8px;right:8px;height:64px;} .nav-container{padding:0 16px;} .nav-logo{font-size:16px;} .nav-logo-icon{width:28px;height:28px;} .nav-links,.nav-cta{display:none;} main{padding-top:86px;} section{padding:58px 0;} .hero{padding:42px 0 26px;} table{min-width:640px;} }
+    @media (max-width:760px){ .container{padding:0 16px;} .navbar{top:6px;left:6px;right:6px;height:60px;} .nav-container{padding:0 14px;} .nav-logo{font-size:15px;gap:8px;} .nav-logo-icon{width:24px;height:24px;} main{padding-top:78px;} .hero{padding:34px 0 22px;} .section-label{margin-bottom:12px;font-size:11px;} h1{font-size:clamp(30px,9.4vw,38px);} h2{font-size:24px;} h3{font-size:19px;} p{font-size:15px;} .toc{display:none;} .card{padding:12px;border-radius:14px;} .card ul,.card ol{margin-left:18px;font-size:14px;} .hero-actions{flex-direction:column;align-items:stretch;} .hero-actions .btn{width:100%;} table{min-width:0;width:100%;table-layout:fixed;} th,td{font-size:12px;padding:8px;} }
+    .nav-toggle { display:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--border-default); background:rgba(255,255,255,0.78); color:var(--text-primary); font-size:20px; line-height:1; align-items:center; justify-content:center; cursor:pointer; }
+    .mobile-nav { display:none; }
+    @media (max-width:920px){ .nav-toggle{display:inline-flex;} .mobile-nav{position:fixed;top:78px;left:8px;right:8px;z-index:999;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;box-shadow:0 16px 38px rgba(18,18,18,.14);padding:12px;} .mobile-nav.open{display:block;} .mobile-nav-links{display:grid;gap:6px;} .mobile-nav-links a{text-decoration:none;color:var(--text-secondary);font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;} .mobile-nav-links a:hover{background:var(--bg-secondary);color:var(--text-primary);} .mobile-nav-cta{display:grid;gap:8px;margin-top:10px;} .mobile-nav-cta a{text-decoration:none;text-align:center;font-size:14px;font-weight:700;padding:10px 12px;border-radius:10px;} .mobile-nav-cta .btn-mobile-secondary{border:1px solid var(--border-default);background:#fff;color:var(--text-secondary);} .mobile-nav-cta .btn-mobile-primary{border:1px solid #121212;background:#121212;color:#fff;} body.menu-open{overflow:hidden;} }
+    @media (max-width:760px){ .mobile-nav{top:70px;left:6px;right:6px;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/marketing/index.html" class="nav-logo">
+        <img class="nav-logo-icon" src="/penguin-logo.png" alt="" aria-hidden="true" loading="lazy" width="32" height="32" />
+        <span>PenguinScribe</span>
+      </a>
+      <div class="nav-links" aria-label="Core pages">
+        <a href="/marketing/index.html">Home</a>
+        <a href="/marketing/features.html" class="active">Features</a>
+        <a href="/marketing/pricing.html">Pricing</a>
+        <a href="/marketing/about.html">About</a>
+        <a href="/marketing/contact.html">Contact</a>
+        <a href="/marketing/blog.html">Blog</a>
+        <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+        <a href="/marketing/terms-of-service.html">Terms of Service</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn-nav-secondary" href="/login">Sign In</a>
+        <a class="btn-nav-primary" href="/marketing/contact.html">Start Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Open navigation menu">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobile-nav-menu" class="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="/marketing/index.html">Home</a>
+      <a href="/marketing/features.html">Features</a>
+      <a href="/marketing/pricing.html">Pricing</a>
+      <a href="/marketing/about.html">About</a>
+      <a href="/marketing/contact.html">Contact</a>
+      <a href="/marketing/blog.html">Blog</a>
+      <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+      <a href="/marketing/terms-of-service.html">Terms of Service</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a class="btn-mobile-secondary" href="/login">Sign In</a>
+      <a class="btn-mobile-primary" href="/marketing/contact.html">Start Free</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-copy">
+        <span class="section-label">Enterprise Transcription Platform</span>
+        <h1>An Enterprise Transcription Platform Built for Organisations That Cannot Afford to Get Governance Wrong</h1>
+        <p>Accurate AI transcription. Tenant-isolated data. Role-based access. Full audit logging. No third-party exposure of your recorded content.</p>
+        <p>Enterprise organisations generate audio at scale — clinical dictations, legal proceedings, research interviews, compliance briefings, board recordings, operational reviews. Getting that audio into accurate, structured, governed text is a workflow problem that most transcription tools were not architectured to solve at the enterprise level.</p>
+        <p>Penguin Scribe is a purpose-built enterprise transcription platform: multi-tenant isolated, role-governed, audit-complete, and deployed without hardware procurement or IT infrastructure projects.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/marketing/contact.html?enquiry=sales">Contact Sales</a>
+          <a class="btn" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+        </div>
+        <p class="trust-line">Built for multi-department clinical, legal, and research teams. Deployed in production. 50%+ documentation turnaround reduction in live enterprise workflows.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container content-wrap">
+        <aside class="toc" aria-label="Page sections">
+          <h3>On this page</h3>
+          <a href="#problem">Enterprise Problem</a>
+          <a href="#security">Security & Compliance</a>
+          <a href="#workflow">Deployment Workflow</a>
+          <a href="#personas">Stakeholders</a>
+          <a href="#platform">Enterprise Features</a>
+          <a href="#industries">Industry Fit</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#faq">FAQ</a>
+          <a href="#closing">Contact Sales</a>
+        </aside>
+
+        <div>
+          <article class="card" id="problem">
+            <h2 class="anchor-title"><a href="#problem">Why Consumer and SMB Transcription Tools Fail at Enterprise Scale</a></h2>
+            <p>Transcription tools built for individual professionals or small teams assume single user workflows, low governance requirements, and high tolerance for data risk.</p>
+            <p>At enterprise scale, those assumptions break down immediately. Governance, access control, auditability, and deployment speed become hard requirements.</p>
+            <h3 class="split-title">1. Data Governance and Isolation</h3>
+            <p>Enterprise deployments require true tenant isolation at data and API layers. Penguin Scribe enforces that boundary structurally, not at UI level.</p>
+            <h3 class="split-title">2. Access Control and Permission Management</h3>
+            <p>RBAC with configurable roles lets organisations control what each user can access or perform across recording, transcription, review, and administration.</p>
+            <h3 class="split-title">3. Audit and Traceability</h3>
+            <p>Every action is logged for compliance evidence: who acted, what changed, when, and on which resource.</p>
+            <h3 class="split-title">4. Scale Without Hardware Procurement</h3>
+            <p>Browser-based rollout removes procurement and deployment overhead. New departments can be activated by provisioning users.</p>
+          </article>
+
+          <article class="card" id="security">
+            <h2 class="anchor-title"><a href="#security">Enterprise-Grade Security and Compliance — From the Ground Up</a></h2>
+            <p>For enterprise organisations, accuracy alone is not enough. Governance and defensible security controls are the deployment gate.</p>
+            <h3 class="split-title">Tenant Isolation</h3>
+            <p>Isolated tenant workspaces are enforced at Firestore rules and API layers. No cross-tenant co-mingling.</p>
+            <h3 class="split-title">Role-Based Access Control (RBAC)</h3>
+            <ul>
+              <li>Create and manage recordings</li>
+              <li>Submit recordings for transcription</li>
+              <li>View, review, and edit transcripts</li>
+              <li>Apply AI formatting</li>
+              <li>Manage users and permissions</li>
+              <li>Access audit logs</li>
+              <li>Manage tenant configuration</li>
+            </ul>
+            <h3 class="split-title">Single-Device Session Enforcement</h3>
+            <p>Session tokens are tracked server-side and invalidated immediately on new-device sign-in.</p>
+            <h3 class="split-title">CSRF Protection and API Rate Limiting</h3>
+            <p>State-changing operations are CSRF-protected and API endpoints are rate-limited to reduce abuse patterns.</p>
+            <h3 class="split-title">Firestore Deny-by-Default Rules</h3>
+            <p>No resource is accessible unless explicitly permitted by validated rule paths.</p>
+            <h3 class="split-title">Audit Trail and CSP Headers</h3>
+            <p>Action-level logging plus CSP controls reduce operational and application-layer risk.</p>
+            <h3 class="split-title">Data Residency and Regulatory Alignment</h3>
+            <p>Platform supports governance alignment with DPDP, GDPR/UK GDPR, and CCPA while organisations retain legal compliance responsibility.</p>
+          </article>
+
+          <article class="card" id="workflow">
+            <h2 class="anchor-title"><a href="#workflow">How Enterprise Deployment Works</a></h2>
+            <h3>Step 1 — Tenant Setup</h3>
+            <p>Provision isolated workspace with branding, seats, and allowance based on enterprise agreement.</p>
+            <h3 class="split-title">Step 2 — User and Role Configuration</h3>
+            <p>Admins map roles and permissions for each user with immediate onboarding.</p>
+            <h3 class="split-title">Step 3 — Recording and Transcription</h3>
+            <p>Teams use standard or hands-free recording; authorised users submit from dashboard/library for AI transcription.</p>
+            <h3 class="split-title">Step 4 — Review, Formatting, and Distribution</h3>
+            <p>Review and edit in-platform, then format and route outputs to downstream systems.</p>
+            <h3 class="split-title">Step 5 — Ongoing Governance</h3>
+            <p>Admins maintain visibility over recordings, transcriptions, audit logs, permissions, and usage trends.</p>
+          </article>
+
+          <article class="card" id="personas">
+            <h2 class="anchor-title"><a href="#personas">What Penguin Scribe Means for Every Stakeholder</a></h2>
+            <h3>For the CTO and IT Security Team</h3>
+            <p>Documentable architecture with tenant isolation, deny-by-default rules, CSRF protection, rate limiting, session controls, and exportable audits.</p>
+            <h3 class="split-title">For Operations and Procurement</h3>
+            <p>Subscription model reduces outsourcing cost dependency and eliminates hardware procurement cycles.</p>
+            <h3 class="split-title">For C-Suite and Organisational Leadership</h3>
+            <p>Faster document turnaround and recoverable staff hours through governed, scalable workflow infrastructure.</p>
+            <h3 class="split-title">For Department Heads</h3>
+            <p>Domain-specific AI transcription, hands-free and browser-based capture, and role-mapped access in one central workspace.</p>
+          </article>
+
+          <article class="card" id="platform">
+            <h2 class="anchor-title"><a href="#platform">What the Enterprise Platform Includes</a></h2>
+            <ul>
+              <li><strong>Custom transcription allowance</strong> and <strong>custom user seats</strong> sized to enterprise volume.</li>
+              <li><strong>Tenant-isolated workspace</strong> enforced at data/API layers.</li>
+              <li><strong>RBAC</strong> with configurable permission sets.</li>
+              <li><strong>Full audit trail</strong> with actor, timestamp, action type, and resource reference.</li>
+              <li><strong>Single-device session enforcement</strong> with server-side token tracking.</li>
+              <li><strong>Domain-calibrated AI transcription</strong> and <strong>hands-free recording</strong>.</li>
+              <li><strong>AI document formatting</strong> and in-platform review/editing.</li>
+              <li><strong>Recordings library and dashboard</strong> with centralised governance.</li>
+              <li><strong>Browser-based deployment</strong> with no hardware procurement.</li>
+              <li><strong>Enterprise onboarding support</strong> and dedicated account management.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="industries">
+            <h2 class="anchor-title"><a href="#industries">Penguin Scribe Enterprise — Across Every Regulated Industry</a></h2>
+            <h3>Healthcare and Clinical Organisations</h3>
+            <p>Patient-linked dictation workflows with strong governance and traceable auditability. Includes hands-free fit for procedural environments.</p>
+            <h3 class="split-title">Legal and Professional Services</h3>
+            <p>Confidential client audio stays tenant-isolated with differentiated team access and no-AI-training contractual protection.</p>
+            <h3 class="split-title">Research Institutions and Universities</h3>
+            <p>Supports participant confidentiality and institutional governance with role-mapped access and auditable document lifecycle.</p>
+            <h3 class="split-title">Corporate Enterprises — Operations, Compliance, and HR</h3>
+            <p>Consistent cross-department documentation infrastructure with central governance and controlled access.</p>
+          </article>
+
+          <article class="card" id="comparison">
+            <h2 class="anchor-title"><a href="#comparison">Enterprise Transcription Platform — How Penguin Scribe Compares</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th></th><th>Outsourced Service</th><th>Enterprise Dictation System</th><th>Generic Cloud AI Tool</th><th>Penguin Scribe Enterprise</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>True tenant data isolation</strong></td><td>❌</td><td>⚠️ On-premise only</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Role-based access control</strong></td><td>❌</td><td>⚠️ Limited</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Full audit trail</strong></td><td>❌</td><td>⚠️ Some</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Immediate transcription (no queue)</strong></td><td>❌</td><td>✅</td><td>✅</td><td>✅</td></tr>
+                  <tr><td><strong>Accurate domain vocabulary</strong></td><td>⚠️ Typist-dependent</td><td>⚠️ Varies</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Hands-free recording</strong></td><td>❌</td><td>⚠️ Foot pedal only</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>No hardware procurement</strong></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td></tr>
+                  <tr><td><strong>Browser-based, any device</strong></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td></tr>
+                  <tr><td><strong>AI formatting post-transcription</strong></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Content not used for AI training</strong></td><td>⚠️ Unclear</td><td>N/A</td><td>❌</td><td>✅</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card" id="faq">
+            <h2 class="anchor-title"><a href="#faq">Frequently Asked Questions — Enterprise Transcription Platform</a></h2>
+            <div class="faq-item"><h3>How is tenant isolation implemented?</h3><p>Tenant isolation is enforced at the Firestore rules layer and validated by tenant membership on all data access paths.</p></div>
+            <div class="faq-item"><h3>Can we configure granular permissions?</h3><p>Yes. SUPERADMIN, ADMIN, and USER tiers support configurable action-level permissions.</p></div>
+            <div class="faq-item"><h3>Can enterprise support multiple departments?</h3><p>Yes. Organisations can run one shared tenant with segmented role controls or separate tenants for stronger separation.</p></div>
+            <div class="faq-item"><h3>Can audit trails be exported?</h3><p>Audit trails include actor, action, timestamp, and resource identifiers; export/integration options can be discussed with enterprise onboarding.</p></div>
+            <div class="faq-item"><h3>Is there per-minute transcription pricing?</h3><p>No. Enterprise agreements are allowance-based, with overage terms defined contractually if needed.</p></div>
+            <div class="faq-item"><h3>Is content used for AI training?</h3><p>No. Terms prohibit use of user-generated content for AI training purposes.</p></div>
+            <div class="faq-item"><h3>Who should we contact to evaluate enterprise deployment?</h3><p>Contact via <a href="/marketing/contact.html">Contact</a> or email hello@penguinscribe.com for discovery and demo scheduling.</p></div>
+          </article>
+
+          <article class="card" id="closing">
+            <h2 class="anchor-title"><a href="#closing">Ready to Deploy a Governed Transcription Platform Across Your Organisation?</a></h2>
+            <p>Enterprise transcription is a governance, security, productivity, and accuracy problem at once. Penguin Scribe is built to solve all four.</p>
+            <p>Talk to the enterprise team to map your workflow, governance requirements, and team structure to a practical rollout plan.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="/marketing/contact.html?enquiry=sales">Contact Sales</a>
+              <a class="btn" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+              <a class="btn" href="/marketing/pricing.html">View Pricing</a>
+            </div>
+            <p class="kicker">Enterprise enquiries receive a response within one business day. Initial conversations are confidential and carry no commitment.</p>
+            <p class="kicker">Email: <a href="mailto:hello@penguinscribe.com">hello@penguinscribe.com</a> · Alternative: <a href="mailto:penguinbiotechteam@gmail.com">penguinbiotechteam@gmail.com</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> PenguinScribe. All rights reserved.</div>
+  </footer>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Penguin Scribe — Enterprise Transcription Platform",
+      "applicationCategory": "BusinessApplication",
+      "description": "Enterprise transcription platform with tenant-isolated data governance, role-based access control, full audit logging, AI transcription, hands-free recording, and AI document formatting. Built for healthcare, legal, research, and corporate enterprise organisations.",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://penguinscribe.com/pricing",
+        "eligibleCustomerType": "http://purl.org/goodrelations/v1#Business"
+      },
+      "featureList": [
+        "Tenant-isolated data architecture",
+        "Role-based access control (RBAC)",
+        "Full audit trail with actor identity and timestamps",
+        "Single-device session enforcement",
+        "CSRF protection on all operations",
+        "Firestore deny-by-default security rules",
+        "AI transcription for domain-specific vocabulary",
+        "Hands-free voice recording",
+        "AI document formatting",
+        "Custom transcription allowance",
+        "Custom user seats",
+        "Enterprise onboarding support",
+        "No content used for AI training"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Enterprise Organisations, Healthcare Systems, Law Firms, Research Institutions, Corporate Legal and Compliance Teams"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Penguin Biotechnologies PVT LTD",
+        "url": "https://penguinscribe.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@penguinscribe.com",
+          "contactType": "sales"
+        }
+      }
+    }
+  </script>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (!toggle || !menu) return;
+      const closeMenu = () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('menu-open', isOpen);
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 920) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>

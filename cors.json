@@ -1,0 +1,12 @@
+[
+  {
+    "origin": [
+      "https://penguinscribe.com",
+      "https://www.penguinscribe.com",
+      "http://localhost:3000"
+    ],
+    "method": ["GET", "PUT", "HEAD", "OPTIONS"],
+    "responseHeader": ["Content-Type", "x-goog-resumable", "x-goog-meta-*"],
+    "maxAgeSeconds": 3600
+  }
+]

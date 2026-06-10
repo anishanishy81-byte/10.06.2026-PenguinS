@@ -1,0 +1,59 @@
+<Page x:Class="GrossingDesktop.Client.Pages.ActivationPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ActivationPage">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Margin="0,0,20,0" CornerRadius="18" Padding="28" Background="#131D33" BorderBrush="#25334F" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Penguin Scribe" Foreground="#D8E6FF" FontSize="30" FontWeight="Bold" />
+                <TextBlock Text="Desktop Activation" Margin="0,4,0,0" Foreground="#8FB1EA" FontSize="16" />
+
+                <TextBlock Margin="0,28,0,0" Text="Step 1 of 2" Foreground="#9FB6DF" FontWeight="SemiBold" />
+                <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#C7D7F5"
+                           Text="Activate this desktop with your machine code and license key. This binds the license to this device fingerprint." />
+
+                <Border Margin="0,24,0,0" CornerRadius="10" Background="#0E172A" BorderBrush="#2A3A5E" BorderThickness="1" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="Device" Foreground="#9FB6DF" FontSize="12" />
+                        <TextBlock x:Name="DeviceSummaryText" Foreground="#E1ECFF" FontSize="13" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" CornerRadius="18" Padding="28" Background="#111827" BorderBrush="#2A344A" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Activate Machine" Foreground="#F9FBFF" FontSize="28" FontWeight="Bold" />
+                <TextBlock Margin="0,4,0,0" Foreground="#9FB0CF" Text="Enter machine credentials provided by Superadmin." />
+
+                <TextBlock Margin="0,24,0,6" Foreground="#CFDAEF" Text="Machine Code" />
+                <TextBox x:Name="MachineCodeBox" Height="38" FontSize="14" />
+
+                <TextBlock Margin="0,16,0,6" Foreground="#CFDAEF" Text="License Key" />
+                <TextBox x:Name="LicenseKeyBox" Height="38" FontSize="14" />
+
+                <TextBlock x:Name="StatusText"
+                           Margin="0,16,0,0"
+                           TextWrapping="Wrap"
+                           Foreground="#FCA5A5"
+                           FontSize="13" />
+
+                <StackPanel Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="ActivateButton"
+                            Width="180"
+                            Height="40"
+                            Content="Activate and Continue"
+                            Click="ActivateButton_OnClick"
+                            Background="#16A34A"
+                            Foreground="White"
+                            FontWeight="SemiBold" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

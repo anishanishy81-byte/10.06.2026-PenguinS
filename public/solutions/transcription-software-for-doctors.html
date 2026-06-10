@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/penguin-logo.png" />
+  <title>Transcription Software for Doctors | Penguin Scribe</title>
+  <meta name="description" content="Penguin Scribe is transcription software built for doctors — AI-powered, hands-free capable, and secure. Reduce documentation time, capture accurate medical terminology, and spend less time at the keyboard." />
+  <meta name="keywords" content="Transcription Software for Doctors, medical transcription software, doctor dictation software, clinical transcription tool, AI medical dictation, pathology transcription software, GP dictation software, clinical documentation software, voice-to-text for doctors, medical speech-to-text, doctor voice recording software" />
+  <link rel="canonical" href="https://penguinscribe.com/solutions/transcription-software-for-doctors" />
+  <meta property="og:title" content="Transcription Software for Doctors — Spend Less Time Documenting. More Time with Patients." />
+  <meta property="og:description" content="AI transcription built from a real clinical workflow. Penguin Scribe helps pathologists, GPs, surgeons, consultants, and specialist physicians capture accurate clinical documentation faster — with hands-free recording and domain-accurate AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://penguinscribe.com/solutions/transcription-software-for-doctors" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+    :root { --bg-primary:#fff; --bg-secondary:#f8f8f8; --bg-card:#fff; --border-subtle:#e8e8e8; --border-default:#ddd; --text-primary:#121212; --text-secondary:#3f3f3f; --text-tertiary:#696969; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg-primary); color:var(--text-primary); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; line-height:1.65; overflow-x:hidden; }
+
+    .navbar { position:fixed; top:12px; left:12px; right:12px; height:72px; z-index:1000; backdrop-filter:blur(26px) saturate(190%); -webkit-backdrop-filter:blur(26px) saturate(190%); background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.34)); border:1px solid rgba(255,255,255,.55); border-radius:999px; box-shadow:0 12px 34px rgba(18,18,18,.12), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.28); overflow:hidden; }
+    .nav-container { max-width:1240px; margin:0 auto; padding:0 26px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-logo { display:flex; align-items:flex-end; gap:10px; text-decoration:none; color:var(--text-primary); font-family:'Sora',sans-serif; font-weight:700; font-size:18px; white-space:nowrap; }
+    .nav-logo-icon { width:32px; height:32px; object-fit:contain; display:block; transform:translateY(2px); }
+    .nav-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center; }
+    .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:13px; font-weight:500; padding:8px 10px; border-radius:999px; transition:all .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text-primary); background:rgba(255,255,255,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); }
+    .nav-cta { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+    .btn-nav-secondary { color:var(--text-secondary); border:1px solid var(--border-default); background:rgba(255,255,255,.45); padding:8px 14px; font-size:14px; border-radius:999px; text-decoration:none; }
+    .btn-nav-primary { background:linear-gradient(180deg,#222,#111); color:#fff; padding:9px 16px; font-size:14px; font-weight:600; border-radius:999px; text-decoration:none; }
+
+    .container { max-width:1180px; margin:0 auto; padding:0 24px; }
+    main { padding-top:100px; }
+    section { padding:72px 0; }
+    .hero { background:linear-gradient(135deg,#fff 0%,#f8f8f8 55%,#f3f3f3 100%); border-bottom:1px solid var(--border-subtle); padding:56px 0 44px; }
+    .section-label { display:inline-flex; align-items:center; gap:8px; background:#f2f2f2; border:1px solid #e5e5e5; border-radius:100px; font-size:12px; font-weight:600; padding:6px 12px; margin-bottom:18px; font-family:'JetBrains Mono',monospace; }
+    h1,h2,h3,h4 { font-family:'Sora',sans-serif; color:var(--text-primary); letter-spacing:-.02em; }
+    h1 { font-size:clamp(34px,4.6vw,56px); line-height:1.08; margin-bottom:14px; }
+    h2 { font-size:clamp(27px,3.3vw,40px); line-height:1.14; margin-bottom:12px; }
+    h3 { font-size:22px; margin-bottom:10px; }
+    h4 { font-size:18px; margin-bottom:8px; }
+    p { font-size:17px; color:var(--text-secondary); }
+    .hero-copy p + p { margin-top:10px; }
+    .hero-actions { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { border:1px solid var(--border-default); border-radius:10px; background:#fff; color:var(--text-primary); padding:11px 15px; font-size:14px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn.primary { background:#121212; color:#fff; border-color:#121212; }
+    .trust-line { margin-top:12px; font-size:14px; color:var(--text-tertiary); border-left:3px solid var(--border-default); padding-left:12px; }
+
+    .content-wrap { display:grid; grid-template-columns:290px minmax(0,1fr); gap:18px; align-items:start; }
+    .toc { position:sticky; top:96px; border:1px solid var(--border-subtle); border-radius:14px; background:#fff; padding:14px; max-height:calc(100vh - 120px); overflow:auto; }
+    .toc h3 { font-size:15px; margin-bottom:8px; }
+    .toc a { display:block; color:var(--text-secondary); text-decoration:none; border-radius:8px; padding:6px 8px; font-size:13px; line-height:1.35; }
+    .toc a:hover { background:#f6f6f6; color:var(--text-primary); }
+
+    .card { border:1px solid var(--border-subtle); border-radius:16px; background:#fff; padding:18px; }
+    .card + .card { margin-top:12px; }
+    .anchor-title { scroll-margin-top:108px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px; margin-bottom:10px; }
+    .anchor-title a { color:inherit; text-decoration:none; }
+    .anchor-title a:hover { text-decoration:underline; text-underline-offset:4px; }
+    .card ul,.card ol { margin:10px 0 10px 20px; display:grid; gap:7px; color:var(--text-secondary); font-size:16px; }
+    .card p + p { margin-top:10px; }
+    .split-title { margin-top:12px; }
+
+    .table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+    table { width:100%; min-width:700px; border-collapse:collapse; border:1px solid var(--border-subtle); border-radius:12px; overflow:hidden; background:#fff; }
+    th,td { text-align:left; border-bottom:1px solid var(--border-subtle); padding:10px 12px; font-size:14px; color:var(--text-secondary); vertical-align:top; word-break:break-word; }
+    th { background:#f8f8f8; color:var(--text-primary); font-family:'Sora',sans-serif; font-size:13px; }
+
+    .faq-item + .faq-item { margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-default); }
+    .kicker { margin-top:10px; font-size:14px; color:var(--text-tertiary); }
+    .footer { border-top:1px solid var(--border-subtle); padding:24px 0 36px; color:var(--text-tertiary); font-size:14px; margin-top:12px; }
+
+    @media (max-width:1080px){ .content-wrap{grid-template-columns:1fr;} .toc{position:static; max-height:none;} }
+    @media (max-width:920px){ .navbar{top:8px;left:8px;right:8px;height:64px;} .nav-container{padding:0 16px;} .nav-logo{font-size:16px;} .nav-logo-icon{width:28px;height:28px;} .nav-links,.nav-cta{display:none;} main{padding-top:86px;} section{padding:58px 0;} .hero{padding:42px 0 26px;} table{min-width:640px;} }
+    @media (max-width:760px){ .container{padding:0 16px;} .navbar{top:6px;left:6px;right:6px;height:60px;} .nav-container{padding:0 14px;} .nav-logo{font-size:15px;gap:8px;} .nav-logo-icon{width:24px;height:24px;} main{padding-top:78px;} .hero{padding:34px 0 22px;} .section-label{margin-bottom:12px;font-size:11px;} h1{font-size:clamp(30px,9.4vw,38px);} h2{font-size:24px;} h3{font-size:19px;} p{font-size:15px;} .toc{display:none;} .card{padding:12px;border-radius:14px;} .card ul,.card ol{margin-left:18px;font-size:14px;} .hero-actions{flex-direction:column;align-items:stretch;} .hero-actions .btn{width:100%;} table{min-width:0;width:100%;table-layout:fixed;} th,td{font-size:12px;padding:8px;} }
+    .nav-toggle { display:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--border-default); background:rgba(255,255,255,0.78); color:var(--text-primary); font-size:20px; line-height:1; align-items:center; justify-content:center; cursor:pointer; }
+    .mobile-nav { display:none; }
+    @media (max-width:920px){ .nav-toggle{display:inline-flex;} .mobile-nav{position:fixed;top:78px;left:8px;right:8px;z-index:999;background:#fff;border:1px solid var(--border-subtle);border-radius:16px;box-shadow:0 16px 38px rgba(18,18,18,.14);padding:12px;} .mobile-nav.open{display:block;} .mobile-nav-links{display:grid;gap:6px;} .mobile-nav-links a{text-decoration:none;color:var(--text-secondary);font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;} .mobile-nav-links a:hover{background:var(--bg-secondary);color:var(--text-primary);} .mobile-nav-cta{display:grid;gap:8px;margin-top:10px;} .mobile-nav-cta a{text-decoration:none;text-align:center;font-size:14px;font-weight:700;padding:10px 12px;border-radius:10px;} .mobile-nav-cta .btn-mobile-secondary{border:1px solid var(--border-default);background:#fff;color:var(--text-secondary);} .mobile-nav-cta .btn-mobile-primary{border:1px solid #121212;background:#121212;color:#fff;} body.menu-open{overflow:hidden;} }
+    @media (max-width:760px){ .mobile-nav{top:70px;left:6px;right:6px;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/marketing/index.html" class="nav-logo">
+        <img class="nav-logo-icon" src="/penguin-logo.png" alt="" aria-hidden="true" loading="lazy" width="32" height="32" />
+        <span>PenguinScribe</span>
+      </a>
+      <div class="nav-links" aria-label="Core pages">
+        <a href="/marketing/index.html">Home</a>
+        <a href="/marketing/features.html" class="active">Features</a>
+        <a href="/marketing/pricing.html">Pricing</a>
+        <a href="/marketing/about.html">About</a>
+        <a href="/marketing/contact.html">Contact</a>
+        <a href="/marketing/blog.html">Blog</a>
+        <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+        <a href="/marketing/terms-of-service.html">Terms of Service</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn-nav-secondary" href="/login">Sign In</a>
+        <a class="btn-nav-primary" href="/marketing/contact.html">Start Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Open navigation menu">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobile-nav-menu" class="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="/marketing/index.html">Home</a>
+      <a href="/marketing/features.html">Features</a>
+      <a href="/marketing/pricing.html">Pricing</a>
+      <a href="/marketing/about.html">About</a>
+      <a href="/marketing/contact.html">Contact</a>
+      <a href="/marketing/blog.html">Blog</a>
+      <a href="/marketing/privacy-policy.html">Privacy Policy</a>
+      <a href="/marketing/terms-of-service.html">Terms of Service</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a class="btn-mobile-secondary" href="/login">Sign In</a>
+      <a class="btn-mobile-primary" href="/marketing/contact.html">Start Free</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-copy">
+        <span class="section-label">Transcription Software for Doctors</span>
+        <h1>Transcription Software for Doctors — Because Every Minute Spent Typing Is a Minute Not Spent with a Patient</h1>
+        <p>Dictate your clinical notes, reports, and referrals. Penguin Scribe's AI does the rest.</p>
+        <p>Accurate medical terminology. Hands-free recording for clinical environments. Secure, governed storage for every document.</p>
+        <p>Penguin Scribe is clinical transcription software built for how doctors actually work — dictating in specialist language, often with their hands occupied, always under time pressure. From gross examination dictation to GP consultation notes to surgical procedure reports, Penguin Scribe converts your voice into structured clinical text, faster than any alternative.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+          <a class="btn" href="/marketing/features.html">See How It Works</a>
+        </div>
+        <p class="trust-line">Built from a real pathology workflow. Teams using Penguin Scribe have reduced clinical documentation turnaround time by more than 50%.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container content-wrap">
+        <aside class="toc" aria-label="Page sections">
+          <h3>On this page</h3>
+          <a href="#problem">Documentation Burden</a>
+          <a href="#time-traps">Three Time Traps</a>
+          <a href="#origin">Origin Story</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#specialties">Specialties</a>
+          <a href="#why-penguin">Why Penguin Scribe</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#features">Features at a Glance</a>
+          <a href="#pricing">Pricing Summary</a>
+          <a href="#faq">FAQ</a>
+          <a href="#closing">Closing CTA</a>
+        </aside>
+
+        <div>
+          <article class="card" id="problem">
+            <h2 class="anchor-title"><a href="#problem">The Time Doctors Spend on Documentation — and What It Actually Costs</a></h2>
+            <p>Across every medical specialty, documentation is one of the most significant drains on a doctor's working day.</p>
+            <p>Studies in healthcare systems globally consistently show that physicians spend between 35% and 50% of their working time on administrative and documentation tasks — not on diagnosis, treatment, or patient interaction. That proportion is higher in specialties with heavy report generation: pathology, radiology, general practice, psychiatry, and surgical post-procedure documentation.</p>
+            <p>The calculation is straightforward. Every hour a doctor spends typing is an hour not spent seeing patients, reviewing cases, making diagnoses, or applying clinical judgment.</p>
+            <p>The documentation does not go away. It is a clinical and regulatory requirement. But the time taken to produce it — the typing, the transcribing of handwritten notes, the dictating into a separate device and then waiting for an external transcription service — is a variable that can be reduced.</p>
+            <p>Penguin Scribe was built specifically to reduce that variable.</p>
+          </article>
+
+          <article class="card" id="time-traps">
+            <h2 class="anchor-title"><a href="#time-traps">The Three Documentation Time Traps</a></h2>
+            <h3>Typing from scratch</h3>
+            <p>Most clinicians type their own notes and reports. Even a fast typist takes significantly longer to type a clinical note than to dictate it. For specialist reports with lengthy structured content — pathology reports, psychiatric assessments, surgical procedure notes — the typing overhead is substantial.</p>
+            <h3 class="split-title">Waiting for external transcription</h3>
+            <p>Many clinical teams use outsourced transcription services. A doctor dictates into a handheld recorder, the recording is sent to an external service, and a typed transcript comes back hours or days later. This delay extends the documentation cycle, creates a bottleneck in report release, and introduces a dependency on an external third party who has access to clinical audio.</p>
+            <h3 class="split-title">Correcting inaccurate transcripts</h3>
+            <p>General-purpose transcription tools — whether AI or human — were not trained on medical language. The output they produce from clinical dictation is often phonetically close but semantically wrong. Correcting every instance of "carcinoma in situ" transcribed as "carcinoma in city", every medication dosage misrendered, every anatomical term approximated — takes time that often exceeds the time it would have taken to type the note from scratch.</p>
+            <p>Penguin Scribe eliminates all three.</p>
+          </article>
+
+          <article class="card" id="origin">
+            <h2 class="anchor-title"><a href="#origin">Built From a Real Clinical Workflow — Not a Generic Software Lab</a></h2>
+            <p>Penguin Scribe was not designed by people who assumed what doctors needed. It was designed because a real clinical team had a real problem.</p>
+            <h3 class="split-title">The Origin</h3>
+            <p>At Phoenix Oncopathology, a pathology practice in active clinical operation, the team faced a documentation challenge common to every high-volume pathology department: gross examination is a continuous, hands-on process. A pathologist examining specimens cannot stop to type. They cannot touch a keyboard with gloved hands. The traditional solution — a second person in the room taking notes — introduced cost, coordination overhead, and an additional step of transcription before the report could be finalized.</p>
+            <p>The team needed a tool that would let the pathologist dictate directly during the gross — with their hands free, in real clinical language — and have the dictation converted to accurate text without a note-taker, without a separate transcription service, and without the hours-long delay of an external turnaround cycle.</p>
+            <p>That tool did not exist. So Penguin Scribe was built.</p>
+            <h3 class="split-title">The Result</h3>
+            <p>When the hands-free recording and AI transcription workflow was applied to the gross examination process at Phoenix Oncopathology, report turnaround time dropped by more than 50%. The note-taker was no longer required. The pathologist's dictation was captured directly, in the terminology of their discipline, and converted to accurate structured text within the platform.</p>
+            <p>The tool that solved a pathology department's documentation problem is now available to every clinical team — across every specialty, at every scale.</p>
+            <h3 class="split-title">Why This Matters for Other Doctors</h3>
+            <ul>
+              <li>A GP who needs to dictate a referral letter between consultations — in two minutes, accurately, without a transcription backlog.</li>
+              <li>A surgeon who needs to capture intraoperative notes without leaving the procedural environment.</li>
+              <li>A consultant who dictates assessment reports during a clinic day and needs structured text by end of day.</li>
+              <li>A radiologist who reports throughout the day and cannot afford transcription errors in radiological descriptors.</li>
+              <li>A psychiatrist whose assessment notes are long, nuanced, and must capture clinical language precisely.</li>
+            </ul>
+            <p>Penguin Scribe is designed for all of them.</p>
+          </article>
+
+          <article class="card" id="workflow">
+            <h2 class="anchor-title"><a href="#workflow">How Penguin Scribe Works in a Clinical Documentation Workflow</a></h2>
+            <h3>Step 1 — Dictate</h3>
+            <p>Choose your recording mode:</p>
+            <ul>
+              <li><strong>Standard recording:</strong> tap to start and stop in any browser, on any device. Ideal for between-consultation dictation, desk-based reporting, or anywhere physical device interaction is practical.</li>
+              <li><strong>Hands-free recording:</strong> start, pause, and finish your recording using only voice commands ("Start", "Stop", "Finish"). Ideal for gross examination, procedural environments, post-mortem documentation, or any clinical context where the doctor's hands are occupied.</li>
+            </ul>
+            <p>Both modes save the recording directly to your team's secure workspace — attributed to your account, timestamped, and immediately available.</p>
+            <h3 class="split-title">Step 2 — AI Transcription</h3>
+            <p>Submit the recording for AI transcription from the dashboard or recordings library. The AI engine processes the audio and returns a clean text transcript — handling medical and anatomical terminology, drug names and dosage references, diagnostic descriptions and classification language, structured clinical dictation patterns, and natural pacing and inflection.</p>
+            <h3 class="split-title">Step 3 — Review and Edit</h3>
+            <p>The transcript is delivered within the Penguin Scribe editor. Review the output, make any corrections, and finalize the text. All edits are tracked in the platform's audit trail.</p>
+            <p>For most well-recorded dictations, review time is a fraction of the time it would take to type the same content.</p>
+            <h3 class="split-title">Step 4 — Format (Optional)</h3>
+            <p>Submit the reviewed transcript to the AI formatting module. The formatting engine structures the raw transcript into a professional document format — applying headers, sections, and clinical document layout. Output: a formatted clinical report, ready to be copied into your clinical record system, practice management platform, or document archive.</p>
+            <h3 class="split-title">Step 5 — Stored and Accessible</h3>
+            <p>Every recording and transcript is stored in your organization's tenant workspace. Colleagues, supervisors, or administrative staff can access content according to the permissions your administrator has configured — from anywhere, on any device.</p>
+          </article>
+
+          <article class="card" id="specialties">
+            <h2 class="anchor-title"><a href="#specialties">Penguin Scribe for Every Medical Specialty</a></h2>
+            <h3>Pathologists</h3>
+            <p><strong>The Challenge:</strong> Gross examination requires continuous dictation in highly specific anatomical and histopathological language. Hands cannot interact with a device. Traditional workflows require a second person taking notes.</p>
+            <p><strong>With Penguin Scribe:</strong> Hands-free recording captures the full gross examination dictation in real time. No note-taker. No keyboard. AI transcription converts the dictation to structured text — accurately handling tissue morphology descriptors, margin assessments, specimen measurements, and diagnostic classifications.</p>
+            <p><strong>The Outcome:</strong> 50%+ reduction in report turnaround time. Gross examination documentation captured at the point of examination, not reconstructed from notes after the fact.</p>
+            <h3 class="split-title">General Practitioners and Family Doctors</h3>
+            <p><strong>The Challenge:</strong> GPs document every consultation — history, examination findings, impression, management plan, referral letters. A busy GP clinic generates dozens of these documents in a single day. Manual typing between appointments is not feasible and creates an end-of-day documentation backlog.</p>
+            <p><strong>With Penguin Scribe:</strong> Dictate consultation notes immediately after each appointment — in under two minutes, using whatever device is available. AI transcription converts the dictation while the doctor moves to the next consultation. By end of clinic, all notes are transcribed and ready for review and filing.</p>
+            <p><strong>The Outcome:</strong> Documentation backlog eliminated. Clinical notes captured closer to the consultation, with higher accuracy of detail. Less time at the keyboard at end of day.</p>
+            <h3 class="split-title">Surgeons and Procedural Specialists</h3>
+            <p><strong>The Challenge:</strong> Surgeons need to capture intraoperative notes, operative reports, and post-procedure documentation. Intraoperative dictation requires hands-free capability. Operative report generation requires accurate capture of procedure names, instruments, findings, and complications.</p>
+            <p><strong>With Penguin Scribe:</strong> Hands-free mode enables intraoperative dictation without device interaction. Standard mode supports post-procedure reporting at the workstation or bedside. The formatting module structures raw operative dictation into the standard operative report format.</p>
+            <p><strong>The Outcome:</strong> Faster operative report generation. Real-time capture of procedural detail. Reports available to the broader team sooner after the procedure is complete.</p>
+            <h3 class="split-title">Consultants and Specialist Physicians</h3>
+            <p><strong>The Challenge:</strong> Specialist consultants generate referral responses, assessment reports, MDT summaries, and outpatient clinic letters. These documents are long, structured, and must accurately reflect specialist clinical language. Volume is high across a busy outpatient schedule.</p>
+            <p><strong>With Penguin Scribe:</strong> Dictate assessment reports and clinic letters between or after consultations. AI transcription handles the structured clinical language of the specialty. The formatting module applies standard document structure. The complete output is available in the workspace for administrative staff to file or distribute.</p>
+            <p><strong>The Outcome:</strong> Clinic letters and reports ready faster. Administrative team can access transcribed content directly in the workspace — no separate dictation system, no transcription service, no delay.</p>
+            <h3 class="split-title">Radiologists</h3>
+            <p><strong>The Challenge:</strong> Radiologists produce reports at high volume throughout the reporting session — each requiring accurate radiological descriptors, measurement notation, anatomical terminology, and impression language. Any transcription error in a radiology report carries direct clinical consequence.</p>
+            <p><strong>With Penguin Scribe:</strong> Dictate reports at the PACS workstation or reporting station. Standard recording mode captures each report. AI transcription handles radiological vocabulary including density descriptors, anatomical references, measurement annotations, and impression phrasing.</p>
+            <p><strong>The Outcome:</strong> Faster report turnaround per study. Less time typing between reports. All reports stored in the team workspace with complete attribution and audit logging.</p>
+            <h3 class="split-title">Psychiatrists and Mental Health Professionals</h3>
+            <p><strong>The Challenge:</strong> Psychiatric assessment notes and mental health clinical documentation are among the most nuanced and longest of any clinical document type. They require precise capture of clinical language, patient-reported history, risk assessment language, and treatment planning detail. Over-reliance on manual typing introduces both time cost and the risk of detail loss when notes are written after the consultation from memory.</p>
+            <p><strong>With Penguin Scribe:</strong> Dictate post-consultation summaries, risk assessments, care plan updates, and clinical letters immediately after or between sessions. AI transcription captures the full nuance of the dictated content. The formatting module structures output into the required document format.</p>
+            <p><strong>The Outcome:</strong> More accurate clinical notes captured closer to the consultation. Reduced end-of-day documentation burden. Sensitive clinical content stored securely within the team's governed workspace.</p>
+          </article>
+
+          <article class="card" id="why-penguin">
+            <h2 class="anchor-title"><a href="#why-penguin">Why Penguin Scribe — and Not a Generic Transcription Tool</a></h2>
+            <h3>Medical Language Accuracy</h3>
+            <p>Generic AI transcription tools are trained on everyday speech. They produce good results for conversational audio. They produce poor results for clinical dictation — substituting phonetically similar but clinically incorrect alternatives for medical terms.</p>
+            <p>Penguin Scribe is designed for clinical use. The transcription engine is tested against structured medical dictation — the type of content doctors actually produce — and calibrated for the vocabulary, phrasing, and structural patterns of clinical speech.</p>
+            <h3 class="split-title">Hands-Free for Clinical Environments</h3>
+            <p>Most doctors don't dictate at a desk with both hands free. They dictate mid-procedure, post-examination, in clinical environments where touching a phone or keyboard is impractical or inappropriate.</p>
+            <p>Penguin Scribe's hands-free recording mode is built for exactly this. Three voice commands — Start, Stop, Finish — control the entire recording session. No device interaction required.</p>
+            <h3 class="split-title">Your Content Stays in Your Workspace</h3>
+            <p>Generic transcription tools send your audio to third-party servers. The provenance and governance of your clinical audio is unclear. In a clinical context, this is a significant data risk.</p>
+            <p>Penguin Scribe stores all recordings and transcripts within your organization's isolated tenant workspace — governed, firewalled, and accessible only to the team members you authorize.</p>
+            <h3 class="split-title">Your Content Is Never Used to Train AI</h3>
+            <p>Penguin Scribe's Terms of Service explicitly prohibit the use of your recordings, transcripts, or any other content for AI training purposes. Your clinical dictations are not training data.</p>
+            <h3 class="split-title">Complete Audit Trail</h3>
+            <p>Every action in the platform — recording created, transcript submitted, document edited, formatting applied — is logged in the full audit trail. For clinical governance and compliance purposes, you have complete traceability of every document's history.</p>
+            <h3 class="split-title">Built Into a Full Documentation Workflow</h3>
+            <p>Penguin Scribe is not a standalone voice recorder with transcription bolted on. It is a complete documentation workflow platform: record → transcribe → review → format → store → share. Every step in one governed workspace — no third-party services, no file transfers, no disconnected tools.</p>
+          </article>
+
+          <article class="card" id="comparison">
+            <h2 class="anchor-title"><a href="#comparison">How Penguin Scribe Compares to Other Transcription Approaches for Doctors</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th></th><th>Manual Typing</th><th>External Transcription Service</th><th>Generic AI App</th><th>Penguin Scribe</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Immediate turnaround</strong></td><td>✅ (slow)</td><td>❌ Hours/days</td><td>✅</td><td>✅</td></tr>
+                  <tr><td><strong>Accurate medical terminology</strong></td><td>✅</td><td>⚠️ Depends on typist</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Hands-free capable</strong></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Content stays in organizational workspace</strong></td><td>⚠️ Local only</td><td>❌ External service</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>No third-party access to clinical audio</strong></td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>AI formatting post-transcription</strong></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Role-based team access</strong></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Audit trail</strong></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>Content not used for AI training</strong></td><td>N/A</td><td>⚠️ Unclear</td><td>❌</td><td>✅</td></tr>
+                  <tr><td><strong>No per-minute outsourcing cost</strong></td><td>✅</td><td>❌</td><td>✅</td><td>✅</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card" id="features">
+            <h2 class="anchor-title"><a href="#features">What Penguin Scribe Gives Doctors</a></h2>
+            <ul>
+              <li><strong>AI Transcription Calibrated for Medical Language:</strong> Speech-to-text built for clinical dictation — not general conversation. Medical terminology, anatomical language, procedural descriptions, and diagnostic classifications.</li>
+              <li><strong>Hands-Free Recording:</strong> Start, stop, and finish recordings with three voice commands. No keyboard. No device interaction. Essential for pathologists, surgeons, and any clinical environment where physical interaction is impractical.</li>
+              <li><strong>Standard Browser-Based Recording:</strong> Tap to record on any device, in any browser. No app to download, no hardware to procure, no IT deployment required.</li>
+              <li><strong>Inline Transcript Review and Editing:</strong> Transcripts delivered in the platform editor. Review, correct, and finalize without leaving the tool. All edits tracked in the audit trail.</li>
+              <li><strong>AI Document Formatting:</strong> Pass a reviewed transcript to the formatting module and receive a structured clinical document — with headers, sections, and professional layout — ready to copy into your records system.</li>
+              <li><strong>Secure Tenant-Isolated Workspace:</strong> Your recordings and transcripts in your organization's isolated workspace. Not shared with other tenants. Not accessible to third parties. Not used for AI training.</li>
+              <li><strong>Role-Based Access for Clinical Teams:</strong> Pathologists, registrars, consultants, clinical admin — each user role gets the precise access level needed. Configured by the administrator.</li>
+              <li><strong>Full Audit Logging:</strong> Every document action logged. Complete traceability for clinical governance, accreditation, and compliance purposes.</li>
+              <li><strong>Available on Any Device:</strong> Works in any modern browser on desktop, laptop, tablet, or mobile. No platform lock-in.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="pricing">
+            <h2 class="anchor-title"><a href="#pricing">Plans Sized for Individual Doctors and Clinical Teams</a></h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Plan</th><th>Best For</th><th>Monthly Transcription</th><th>Team Size</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Starter</strong></td><td>Individual doctors / solo practitioners</td><td>1.5 hours</td><td>1 Admin + 1 User</td></tr>
+                  <tr><td><strong>Pro</strong></td><td>Small clinical teams / group practices</td><td>5 hours</td><td>2 Admins + 2 Users</td></tr>
+                  <tr><td><strong>Enterprise</strong></td><td>Hospitals / large departments / multi-site</td><td>Custom</td><td>Custom</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>All plans include hands-free recording, AI transcription, AI formatting, and the complete platform feature set.</p>
+            <p><a href="/marketing/pricing.html">View full pricing and plan comparison →</a></p>
+          </article>
+
+          <article class="card" id="faq">
+            <h2 class="anchor-title"><a href="#faq">Frequently Asked Questions — Transcription Software for Doctors</a></h2>
+            <div class="faq-item"><h3>Is Penguin Scribe designed for medical use specifically?</h3><p>Yes. Penguin Scribe originated in a clinical pathology workflow. It was built to solve the documentation problems of a real pathology department — and then extended to serve the broader clinical community. Medical accuracy is a design criterion, not an afterthought.</p></div>
+            <div class="faq-item"><h3>Will the AI transcription accurately capture medical terminology?</h3><p>The AI transcription engine is calibrated for clinical and medical speech, including pathology, surgical, radiology, GP, and psychiatric vocabulary. Transcription accuracy also depends on recording quality — a clear recording in a quiet environment produces the best output. An inline editor allows review and correction of any term before the document is finalized.</p></div>
+            <div class="faq-item"><h3>Can I use hands-free recording during a procedure or gross examination?</h3><p>Yes. Hands-free recording is specifically designed for clinical environments where the doctor's hands are occupied. Three voice commands — "Start", "Stop", "Finish" — control the entire session. No device interaction is required.</p></div>
+            <div class="faq-item"><h3>Does my clinical audio leave my organization's environment?</h3><p>Your recordings and transcripts are stored in your organization's isolated tenant workspace within Penguin Scribe. Audio is processed through the AI transcription pipeline and is not shared with other organizations, stored on personal accounts, or accessible to parties outside your team's configured permissions. Refer to our <a href="/marketing/privacy-policy.html">Privacy Policy</a> for full data handling detail.</p></div>
+            <div class="faq-item"><h3>Is Penguin Scribe compliant with healthcare data regulations?</h3><p>Penguin Scribe is built with enterprise-grade security: tenant-isolated storage, role-based access, audit logging, single-device session enforcement, CSRF protection, and Firestore deny-by-default rules. Your organization is responsible for ensuring its use of the platform complies with applicable healthcare data regulations (such as the DPDP Act 2023, GDPR, or relevant local health data law). Consult your compliance officer or legal advisor for jurisdiction-specific requirements.</p></div>
+            <div class="faq-item"><h3>Can multiple doctors in the same practice share a workspace?</h3><p>Yes. Penguin Scribe is a multi-user platform. The Pro and Enterprise plans include multiple admin and user seats. Within a shared workspace, recordings and transcripts are attributed to the individual who created them and are visible to other authorized team members according to the permissions configured by the administrator.</p></div>
+            <div class="faq-item"><h3>Does Penguin Scribe replace my clinical record system (EMR/EHR)?</h3><p>No. Penguin Scribe is a dictation, transcription, and documentation platform — not a clinical records system. It produces transcribed and formatted text documents that you can copy, export, or file into your EMR, EHR, or practice management system. It is designed to reduce the time and effort required to produce that text — not to replace the system it goes into.</p></div>
+            <div class="faq-item"><h3>How quickly are transcripts returned after submission?</h3><p>Transcripts are returned within the platform shortly after submission. Exact processing time depends on the length of the audio and current server load. For typical clinical dictation sessions (2–15 minutes), turnaround is fast. The result is available directly in your Penguin Scribe workspace.</p></div>
+            <div class="faq-item"><h3>Is my content used to train AI models?</h3><p>No. Penguin Scribe's Terms of Service explicitly prohibit the use of user-generated content — recordings, transcripts, or any other data — for AI training purposes.</p></div>
+            <div class="faq-item"><h3>Can I try Penguin Scribe before committing to a plan?</h3><p>Contact us to request a live demo tailored to your specialty and workflow. We will walk you through the recording, transcription, and formatting workflow using clinical examples relevant to your practice.</p></div>
+            <div class="faq-item"><h3>What happens if a recording is unclear or has background noise?</h3><p>The transcription engine handles moderate background noise. Very noisy environments, very quiet recordings, or significant audio interference will reduce accuracy. For best transcription quality, use a quality microphone positioned close to the speaker, in as quiet an environment as the clinical setting allows. An external USB or Bluetooth microphone is recommended for high-volume or particularly noisy clinical settings.</p></div>
+          </article>
+
+          <article class="card" id="closing">
+            <h2 class="anchor-title"><a href="#closing">Spend Less Time Documenting. More Time Doing What You Trained For.</a></h2>
+            <p>Penguin Scribe was built by a team that watched a clinical department spend too many hours on documentation that technology should have handled — and decided to build the technology.</p>
+            <p>If your documentation workload is taking time from your patients, your practice, and your clinical work, we built this for you.</p>
+            <p>See a live demo tailored to your specialty.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="/marketing/contact.html?enquiry=demo">Request a Demo</a>
+              <a class="btn" href="/marketing/features.html">View All Features</a>
+              <a class="btn" href="/marketing/pricing.html">See Pricing</a>
+            </div>
+            <p class="kicker">No commitment required. We will respond within one business day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> PenguinScribe. All rights reserved.</div>
+  </footer>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Penguin Scribe — Transcription Software for Doctors",
+      "applicationCategory": "MedicalApplication",
+      "description": "AI transcription software built for doctors. Hands-free clinical dictation, accurate medical terminology transcription, and secure governed storage for pathologists, GPs, surgeons, consultants, radiologists, and mental health professionals.",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://penguinscribe.com/pricing"
+      },
+      "featureList": [
+        "AI transcription for medical terminology",
+        "Hands-free voice recording for clinical environments",
+        "AI document formatting",
+        "Role-based team access",
+        "Audit trail for clinical governance",
+        "Tenant-isolated secure storage",
+        "No content used for AI training"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Physicians, Pathologists, Surgeons, Radiologists, General Practitioners, Psychiatrists"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Penguin Biotechnologies PVT LTD",
+        "url": "https://penguinscribe.com"
+      }
+    }
+  </script>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (!toggle || !menu) return;
+      const closeMenu = () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('menu-open', isOpen);
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 920) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
