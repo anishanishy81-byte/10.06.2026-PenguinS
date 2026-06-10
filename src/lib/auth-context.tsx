@@ -119,6 +119,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               : typeof data.error === "string"
               ? data.error
               : "Failed to register session cookie";
+          console.error("registerSession: server responded with error", {
+            status: res.status,
+            body: data,
+          });
           throw new Error(message);
         }
 
@@ -129,6 +133,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           credentials: "include",
         });
         if (!checkRes.ok) {
+          const data = await checkRes.json().catch(() => ({}));
+          console.error("registerSession: verify check failed", {
+            status: checkRes.status,
+            body: data,
+          });
           throw new Error("Failed to verify registered session");
         }
 
@@ -139,6 +148,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         throw new Error("Session token not active yet");
       } catch (err) {
+        console.error("registerSession attempt failed", { attempt, error: err });
         const message = err instanceof Error ? err.message : "Failed to register session";
         const nonRetriable =
           message.toLowerCase().includes("desktop") ||
@@ -174,6 +184,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return true;
       }
 
+      console.debug("ensureRegisteredSession: session check returned", data);
+
       const reason = typeof data?.reason === "string" ? data.reason : "";
       if (!SESSION_RECOVERY_REGISTER_REASONS.has(reason)) {
         const message =
@@ -202,8 +214,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         },
         credentials: "include",
       });
+      const data = await res.json().catch(() => ({}));
+      console.debug("validateSession: /api/auth/session ->", { status: res.status, body: data });
       if (res.ok) {
-        const data = await res.json();
         if (data.valid) {
           sessionInvalidStreakRef.current = 0;
           return;
