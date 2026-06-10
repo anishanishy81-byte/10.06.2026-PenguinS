@@ -3374,25 +3374,100 @@ public partial class SessionsPage : Page, IVoiceCommandExecutor
             return;
         }
 
-        // Always queue the draft for background sync to make Save-as-Draft fast.
-        QueuePendingSync(new PendingSyncOperation
-        {
-            Type = PendingSyncType.SaveDraft,
-            SessionId = targetSessionId,
-            SessionName = GetSessionDisplayName(_selectedSession),
-            WavPath = wavPath,
-            DurationSeconds = durationSeconds,
-            ExistingDraftDownloadUrl = _selectedSession.DraftDownloadUrl,
-            MergeWithServerDraft = hasRemoteDraft && !hadLocalBaseline,
-        });
-
+        // If offline, queue for sync. If online, start a background upload task
+        // (fire-and-forget) so Save Draft feels instant but the server still
+        // receives the draft while keeping the UI responsive.
         _selectedSession.Duration = durationSeconds;
         _selectedSession.UpdatedAt = DateTime.UtcNow.ToString("O");
         UpsertCachedSession(_selectedSession);
         SaveOfflineSessions();
         _draftSavedClean = true;
         UpdateRecordingStatusColor();
-        SetStatus("Draft saved locally and queued for background sync.");
+
+        if (offlinePreferred)
+        {
+            QueuePendingSync(new PendingSyncOperation
+            {
+                Type = PendingSyncType.SaveDraft,
+                SessionId = targetSessionId,
+                SessionName = GetSessionDisplayName(_selectedSession),
+                WavPath = wavPath,
+                DurationSeconds = durationSeconds,
+                ExistingDraftDownloadUrl = _selectedSession.DraftDownloadUrl,
+                MergeWithServerDraft = hasRemoteDraft && !hadLocalBaseline,
+            });
+
+            SetStatus("Draft saved locally and queued for sync.");
+            return;
+        }
+
+        // Online: start background upload and do not block UI. If upload fails,
+        // queue the operation so it will retry later.
+        SetStatus("Draft saved locally; uploading in background...");
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                var op = new PendingSyncOperation
+                {
+                    Type = PendingSyncType.SaveDraft,
+                    SessionId = targetSessionId,
+                    SessionName = GetSessionDisplayName(_selectedSession),
+                    WavPath = wavPath,
+                    DurationSeconds = durationSeconds,
+                    ExistingDraftDownloadUrl = _selectedSession.DraftDownloadUrl,
+                    MergeWithServerDraft = hasRemoteDraft && !hadLocalBaseline,
+                };
+
+                var remoteSessionId = await EnsureRemoteSessionForSyncAsync(op);
+                if (string.IsNullOrWhiteSpace(remoteSessionId))
+                {
+                    // Could not create remote session now — queue for later sync.
+                    QueuePendingSync(op);
+                    AddSyncDiagnostic("Background upload deferred: could not create remote session.", op);
+                    return;
+                }
+
+                // Attempt the upload with auth retry helper.
+                var save = await CallWithAuthRetryAsync(
+                    token => _apiClient.SaveSessionDraftAudioAsync(token, remoteSessionId, op.WavPath ?? string.Empty, Math.Max(op.DurationSeconds, 1)),
+                    x => x.IsSuccess,
+                    x => x.Error);
+
+                if (!save.IsSuccess)
+                {
+                    // Upload failed — queue for retry.
+                    op.SessionId = remoteSessionId;
+                    QueuePendingSync(op);
+                    AddSyncDiagnostic($"Background upload failed: {CleanSyncError(save.Error)}", op);
+                    return;
+                }
+
+                // Success — refresh sessions list to show server-side draft.
+                AddSyncDiagnostic("Background draft upload succeeded.", op);
+                await Dispatcher.InvokeAsync(async () =>
+                {
+                    try { await LoadSessionsAsync(selectNewest: false, silent: true); } catch { }
+                });
+            }
+            catch (Exception ex)
+            {
+                // Unexpected error — queue and record diagnostic.
+                QueuePendingSync(new PendingSyncOperation
+                {
+                    Type = PendingSyncType.SaveDraft,
+                    SessionId = targetSessionId,
+                    SessionName = GetSessionDisplayName(_selectedSession),
+                    WavPath = wavPath,
+                    DurationSeconds = durationSeconds,
+                    ExistingDraftDownloadUrl = _selectedSession.DraftDownloadUrl,
+                    MergeWithServerDraft = hasRemoteDraft && !hadLocalBaseline,
+                    LastError = ex.Message,
+                });
+                AddSyncDiagnostic($"Background upload exception: {ex.Message}");
+            }
+        });
+
         return;
     }
 
