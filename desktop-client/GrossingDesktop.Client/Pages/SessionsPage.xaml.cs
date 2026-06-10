@@ -3374,83 +3374,26 @@ public partial class SessionsPage : Page, IVoiceCommandExecutor
             return;
         }
 
-        if (IsLocalOnlySession(_selectedSession))
+        // Always queue the draft for background sync to make Save-as-Draft fast.
+        QueuePendingSync(new PendingSyncOperation
         {
-            var sessionMap = new PendingSyncOperation
-            {
-                Type = PendingSyncType.CreateSession,
-                SessionId = _selectedSession.Id,
-                SessionName = GetSessionDisplayName(_selectedSession),
-            };
-            var remoteSessionId = await EnsureRemoteSessionForSyncAsync(sessionMap);
-            if (string.IsNullOrWhiteSpace(remoteSessionId))
-            {
-                QueuePendingSync(new PendingSyncOperation
-                {
-                    Type = PendingSyncType.SaveDraft,
-                    SessionId = _selectedSession.Id,
-                    SessionName = GetSessionDisplayName(_selectedSession),
-                    WavPath = wavPath,
-                    DurationSeconds = durationSeconds,
-                    ExistingDraftDownloadUrl = _selectedSession.DraftDownloadUrl,
-                    MergeWithServerDraft = hasRemoteDraft && !hadLocalBaseline,
-                });
+            Type = PendingSyncType.SaveDraft,
+            SessionId = targetSessionId,
+            SessionName = GetSessionDisplayName(_selectedSession),
+            WavPath = wavPath,
+            DurationSeconds = durationSeconds,
+            ExistingDraftDownloadUrl = _selectedSession.DraftDownloadUrl,
+            MergeWithServerDraft = hasRemoteDraft && !hadLocalBaseline,
+        });
 
-                SetError("Could not reach server to create the session. Draft queued locally.");
-                SetStatus("Draft queued locally. It will sync automatically when online.");
-                return;
-            }
-
-            targetSessionId = remoteSessionId;
-        }
-
-        SetStatus("Uploading draft audio...");
-        (bool IsSuccess, string Error) save;
-        try
-        {
-            save = await CallWithAuthRetryAsync(
-                token => _apiClient.SaveSessionDraftAudioAsync(token, targetSessionId, wavPath, durationSeconds),
-                x => x.IsSuccess,
-                x => x.Error);
-        }
-        catch (Exception ex)
-        {
-            save = (false, ex.Message);
-        }
-        if (!save.IsSuccess)
-        {
-            QueuePendingSync(new PendingSyncOperation
-            {
-                Type = PendingSyncType.SaveDraft,
-                SessionId = targetSessionId,
-                SessionName = GetSessionDisplayName(_selectedSession),
-                WavPath = wavPath,
-                DurationSeconds = durationSeconds,
-                ExistingDraftDownloadUrl = _selectedSession.DraftDownloadUrl,
-                MergeWithServerDraft = hasRemoteDraft && !hadLocalBaseline,
-            });
-
-            _selectedSession.Duration = durationSeconds;
-            _selectedSession.UpdatedAt = DateTime.UtcNow.ToString("O");
-            UpsertCachedSession(_selectedSession);
-            SaveOfflineSessions();
-
-            if (IsAuthorizationFailure(save.Error))
-            {
-                SetStatus("Authorization expired. Draft saved locally and will sync automatically once authorized.");
-                SetError("Authorization expired. Your draft is safe locally.");
-                return;
-            }
-
-            SetError($"{save.Error} Draft was stored locally and queued for manual sync.");
-            SetStatus("Draft upload failed. Local copy queued. Use Sync to retry.");
-            return;
-        }
-
-        await LoadSessionsAsync(selectNewest: false);
+        _selectedSession.Duration = durationSeconds;
+        _selectedSession.UpdatedAt = DateTime.UtcNow.ToString("O");
+        UpsertCachedSession(_selectedSession);
+        SaveOfflineSessions();
         _draftSavedClean = true;
         UpdateRecordingStatusColor();
-        SetStatus("Draft saved.");
+        SetStatus("Draft saved locally and queued for background sync.");
+        return;
     }
 
     private async Task CompleteSessionAsync()
