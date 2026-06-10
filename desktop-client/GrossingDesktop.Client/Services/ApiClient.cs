@@ -327,6 +327,60 @@ public sealed class ApiClient
         return (false, $"{streamAttempt.Error}; {directAttempt.Error}; {multipartAttempt.Error}");
     }
 
+    // Fast path: prefer direct (pre-signed) upload first so desktop clients
+    // upload directly to cloud storage when available. Falls back to streaming
+    // and multipart as needed.
+    public async Task<(bool IsSuccess, string Error)> SaveSessionDraftAudioFastAsync(
+        string idToken,
+        string sessionId,
+        string wavPath,
+        int durationSeconds,
+        CancellationToken cancellationToken = default)
+    {
+        var directAttempt = await SaveSessionDraftAudioDirectAsync(
+            idToken,
+            sessionId,
+            wavPath,
+            durationSeconds,
+            cancellationToken);
+
+        if (directAttempt.IsSuccess)
+        {
+            return directAttempt;
+        }
+
+        var streamAttempt = await SaveSessionDraftAudioStreamingAsync(
+            idToken,
+            sessionId,
+            wavPath,
+            durationSeconds,
+            cancellationToken);
+
+        if (streamAttempt.IsSuccess)
+        {
+            return streamAttempt;
+        }
+
+        if (!ShouldFallbackToMultipart(streamAttempt.Error)
+            && !ShouldFallbackToMultipart(directAttempt.Error))
+        {
+            return streamAttempt;
+        }
+
+        var multipartAttempt = await SaveSessionDraftAudioMultipartAsync(
+            idToken,
+            sessionId,
+            wavPath,
+            durationSeconds,
+            cancellationToken);
+        if (multipartAttempt.IsSuccess)
+        {
+            return multipartAttempt;
+        }
+
+        return (false, $"{directAttempt.Error}; {streamAttempt.Error}; {multipartAttempt.Error}");
+    }
+
     private async Task<(bool IsSuccess, string Error)> SaveSessionDraftAudioStreamingAsync(
         string idToken,
         string sessionId,

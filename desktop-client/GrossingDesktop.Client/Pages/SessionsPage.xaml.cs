@@ -3430,7 +3430,7 @@ public partial class SessionsPage : Page, IVoiceCommandExecutor
 
                 // Attempt the upload with auth retry helper.
                 var save = await CallWithAuthRetryAsync(
-                    token => _apiClient.SaveSessionDraftAudioAsync(token, remoteSessionId, op.WavPath ?? string.Empty, Math.Max(op.DurationSeconds, 1)),
+                    token => _apiClient.SaveSessionDraftAudioFastAsync(token, remoteSessionId, op.WavPath ?? string.Empty, Math.Max(op.DurationSeconds, 1)),
                     x => x.IsSuccess,
                     x => x.Error);
 
@@ -4690,7 +4690,7 @@ public partial class SessionsPage : Page, IVoiceCommandExecutor
                             }
 
                             var save = await CallWithAuthRetryAsync(
-                                token => _apiClient.SaveSessionDraftAudioAsync(token, remoteSessionId, resolvedWavPath, Math.Max(op.DurationSeconds, 1), cancellationToken),
+                                token => _apiClient.SaveSessionDraftAudioFastAsync(token, remoteSessionId, resolvedWavPath, Math.Max(op.DurationSeconds, 1), cancellationToken),
                                 x => x.IsSuccess,
                                 x => x.Error,
                                 cancellationToken);
@@ -4700,7 +4700,7 @@ public partial class SessionsPage : Page, IVoiceCommandExecutor
                                 if (reacquired)
                                 {
                                     save = await CallWithAuthRetryAsync(
-                                        token => _apiClient.SaveSessionDraftAudioAsync(token, remoteSessionId, resolvedWavPath, Math.Max(op.DurationSeconds, 1), cancellationToken),
+                                        token => _apiClient.SaveSessionDraftAudioFastAsync(token, remoteSessionId, resolvedWavPath, Math.Max(op.DurationSeconds, 1), cancellationToken),
                                         x => x.IsSuccess,
                                         x => x.Error,
                                         cancellationToken);
