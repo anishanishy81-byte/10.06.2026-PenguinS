@@ -61,11 +61,38 @@ export async function POST(request: NextRequest) {
   try {
     const authHeader = request.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
+      console.debug("Session registration POST missing Authorization header", {
+        host: request.headers.get("host"),
+      });
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    console.debug("Session registration POST called", {
+      url: request.url,
+      host: request.headers.get("host"),
+      cookieHeaderPresent: Boolean(request.headers.get("cookie")),
+      sessionCookiesCount: request.cookies.getAll(SESSION_COOKIE_NAME).length,
+      xSessionHeaderPresent: Boolean(request.headers.get("X-Session-Token")),
+    });
+
     const token = authHeader.split("Bearer ")[1];
-    const decoded = await adminAuth.verifyIdToken(token);
+    let decoded: any;
+    try {
+      decoded = await adminAuth.verifyIdToken(token);
+    } catch (err) {
+      console.error("Session registration: adminAuth.verifyIdToken failed", {
+        error: err instanceof Error ? err.message : String(err),
+        hasServiceAccountKey: Boolean(process.env.FIREBASE_SERVICE_ACCOUNT_KEY),
+        hasProjectId: Boolean(process.env.FIREBASE_PROJECT_ID),
+        hasClientEmail: Boolean(process.env.FIREBASE_CLIENT_EMAIL),
+        hasPrivateKey: Boolean(process.env.FIREBASE_PRIVATE_KEY),
+        secretsBackend: process.env.SECRETS_BACKEND,
+        allowPlaintextEnv: process.env.ALLOW_PLAINTEXT_ENV_SECRETS,
+        nodeEnv: process.env.NODE_ENV,
+      });
+      return NextResponse.json({ error: "Server configuration error during token verification" }, { status: 500 });
+    }
+
     const uid = decoded.uid;
 
     const userDoc = await adminDb.collection("users").doc(uid).get();
@@ -135,6 +162,12 @@ export async function POST(request: NextRequest) {
     const sessionToken = randomUUID();
     const now = new Date().toISOString();
 
+    console.debug("Session registration: storing new session token (preview)", {
+      uid,
+      sessionTokenPreview: `${sessionToken.slice(0, 8)}...`,
+      userAgent: request.headers.get("User-Agent") || "unknown",
+    });
+
     // Store in Firestore – overwrites any previous session
     await adminDb
       .collection("users")
@@ -163,7 +196,11 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error("Session registration error:", error);
+    console.error("Session registration error:", {
+      error: error instanceof Error ? error.message : String(error),
+      host: request.headers.get("host"),
+      cookieHeaderPresent: Boolean(request.headers.get("cookie")),
+    });
     return NextResponse.json(
       { error: "Failed to register session" },
       { status: 500 }
@@ -270,7 +307,11 @@ export async function GET(request: NextRequest) {
       reason: "session-replaced",
     });
   } catch (error) {
-    console.error("Session validation error:", error);
+    console.error("Session validation error:", {
+      error: error instanceof Error ? error.message : String(error),
+      host: request.headers.get("host"),
+      cookieHeaderPresent: Boolean(request.headers.get("cookie")),
+    });
     return NextResponse.json({
       valid: false,
       reason: "error",
