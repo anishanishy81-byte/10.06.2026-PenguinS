@@ -26,7 +26,7 @@ export async function authFetch(
   const headers = new Headers(init.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  return fetch(url, { ...init, headers });
+  return fetch(url, { ...init, headers, credentials: "include" });
 }
 
 interface UserProfile {
@@ -109,6 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           method: "POST",
           headers: { Authorization: `Bearer ${token}` },
           cache: "no-store",
+          credentials: "include",
         });
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
@@ -125,6 +126,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           method: "GET",
           headers: { Authorization: `Bearer ${token}` },
           cache: "no-store",
+          credentials: "include",
         });
         if (!checkRes.ok) {
           throw new Error("Failed to verify registered session");
@@ -163,6 +165,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
+      credentials: "include",
     });
 
     if (checkRes.ok) {
@@ -197,6 +200,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         headers: {
           Authorization: `Bearer ${token}`,
         },
+        credentials: "include",
       });
       if (res.ok) {
         const data = await res.json();
@@ -315,10 +319,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 4000);
             try {
-              const res = await fetch("/api/auth/profile", {
-                headers: { Authorization: `Bearer ${token}` },
-                signal: controller.signal,
-              });
+                const res = await fetch("/api/auth/profile", {
+                  headers: { Authorization: `Bearer ${token}` },
+                  signal: controller.signal,
+                  credentials: "include",
+                });
               const data = await res.json().catch(() => ({}));
               return { res, data };
             } finally {
@@ -424,6 +429,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           await fetch("/api/auth/session", {
             method: "DELETE",
             headers: { Authorization: `Bearer ${token}` },
+            credentials: "include",
           });
         }
       } catch {
@@ -492,6 +498,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await fetch("/api/auth/session", {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },
+          credentials: "include",
         });
       }
     } catch {
